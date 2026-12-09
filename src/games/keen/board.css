@@ -1,0 +1,20 @@
+/* Keen */
+.keen .frame { fill: var(--card); stroke: color-mix(in srgb, var(--ink) 12%, transparent); stroke-width: 1.5; filter: drop-shadow(0 4px 3px rgb(var(--shadow) / 0.18)); }
+.keen .cell { fill: var(--card); transition: fill 0.2s; }
+.keen .cell.t1 { fill: color-mix(in srgb, var(--sky) 9%, var(--card)); }
+.keen .cell.t2 { fill: color-mix(in srgb, var(--gold) 11%, var(--card)); }
+.keen .cell.t3 { fill: color-mix(in srgb, var(--moss) 9%, var(--card)); }
+.keen .cell.related { filter: brightness(0.96); }
+.keen .cell.bad { fill: color-mix(in srgb, var(--coral) 16%, var(--card)); }
+.keen .thin line { stroke: color-mix(in srgb, var(--ink) 16%, var(--card)); stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; }
+.keen .thick line { stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+.keen .outline { fill: none; stroke: var(--ink); stroke-width: 6; }
+.keen .text text { pointer-events: none; }
+.keen .clue { fill: var(--ink); font-family: var(--font-ui); font-weight: 700; }
+.keen .clue.error { fill: var(--coral); }
+.keen .digit { fill: var(--teal); font-family: var(--font-display); font-weight: 600; text-anchor: middle; }
+.keen .digit.error { fill: var(--coral); }
+.keen .mark { fill: var(--ink-2); font-family: var(--font-ui); font-weight: 500; text-anchor: middle; }
+.keen .selection .sel-fill { fill: color-mix(in srgb, var(--gold) 30%, var(--card)); stroke: var(--gold); stroke-width: 4; }
+.keen .selection.pencil .sel-fill { fill: color-mix(in srgb, var(--plum) 14%, var(--card)); stroke: var(--plum); stroke-dasharray: 10 6; }
+.keen.solved .digit { fill: var(--moss); animation: win-pulse 0.9s ease-in-out 2; }
