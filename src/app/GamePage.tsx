@@ -153,7 +153,8 @@ export function GamePage({ id }: { id: string }) {
 
   function move(m: string): boolean {
     const s = sessionRef.current;
-    if (!s || s.status() !== 0) return false;
+    // Upstream decides what a lost game still accepts (Flood plays on); a won game is done.
+    if (!s || s.status() > 0) return false;
     const before = stateJson;
     if (!s.apply(m)) return false;
     changed(s, m, before);
@@ -235,7 +236,7 @@ export function GamePage({ id }: { id: string }) {
               params={session.params}
               status={status}
               move={move}
-              locked={!!busy || !!sheet || finished}
+              locked={!!busy || !!sheet || status > 0}
               reduceMotion={reduceMotion(settings)}
             />
           </div>
