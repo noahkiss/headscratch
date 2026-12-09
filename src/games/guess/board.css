@@ -1,0 +1,57 @@
+/* Guess */
+.guess .c1 { --pc: var(--coral); }
+.guess .c2 { --pc: var(--gold); }
+.guess .c3 { --pc: var(--moss); }
+.guess .c4 { --pc: var(--sky); }
+.guess .c5 { --pc: var(--plum); }
+.guess .c6 { --pc: var(--rose); }
+.guess .c7 { --pc: var(--teal); }
+.guess .c8 { --pc: var(--ink); }
+.guess .c9 { --pc: var(--card); }
+.guess .c10 { --pc: color-mix(in srgb, var(--coral) 50%, var(--gold)); }
+
+.guess .gs-peg circle:first-child {
+  fill: var(--pc);
+  stroke: color-mix(in srgb, var(--ink) 30%, var(--pc)); stroke-width: 3;
+  filter: drop-shadow(0 3px 2px rgb(var(--shadow) / 0.25));
+}
+.guess .gs-peg .shine { fill: white; opacity: 0.35; pointer-events: none; }
+.guess .gs-peg.c8 .shine { opacity: 0.25; }
+.guess .gs-peg text { font-family: var(--font-display); font-weight: 700; text-anchor: middle; pointer-events: none; fill: var(--card); }
+.guess .gs-peg.c2 text, .guess .gs-peg.c9 text, .guess .gs-peg.c10 text { fill: var(--ink); }
+.guess .gs-peg.c8 text { fill: var(--paper); }
+.guess .gs-peg.ghost { opacity: 0.85; pointer-events: none; }
+.guess .gs-peg.reveal { animation: gs-pop 0.35s var(--ease) backwards; }
+.guess .gs-hole { fill: color-mix(in srgb, var(--ink) 16%, var(--paper-2)); }
+.guess .gs-num { font-family: var(--font-ui); font-weight: 600; text-anchor: middle; fill: var(--ink-3); }
+.guess .gs-row.current .gs-num { fill: var(--accent); }
+.guess .current .gs-peg circle:first-child { animation: gs-pop 0.2s var(--ease); transform-box: fill-box; transform-origin: center; }
+@keyframes gs-pop { from { transform: scale(0.6); opacity: 0.3; } }
+.guess .gs-sel { fill: none; stroke: var(--accent); stroke-width: 5; stroke-dasharray: 12 7; pointer-events: none; animation: march 1.2s linear infinite; }
+.guess .gs-hold { fill: var(--gold); stroke: color-mix(in srgb, var(--ink) 40%, var(--gold)); stroke-width: 1.5; }
+
+.guess .gs-mark.empty { fill: color-mix(in srgb, var(--ink) 14%, transparent); }
+.guess .gs-mark.place { fill: var(--ink); }
+.guess .gs-mark.colour { fill: transparent; stroke: var(--ink); stroke-width: 4; }
+.guess .played .gs-mark:not(.empty) { animation: gs-pop 0.3s var(--ease) backwards; transform-box: fill-box; transform-origin: center; }
+
+.guess .gs-check circle { fill: var(--gold); stroke: color-mix(in srgb, var(--ink) 55%, var(--gold)); stroke-width: 3; filter: drop-shadow(0 3px 2px rgb(var(--shadow) / 0.25)); animation: gs-pop 0.25s var(--ease); transform-box: fill-box; transform-origin: center; }
+.guess .gs-check path { fill: none; stroke: var(--card); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.guess .gs-check.focus circle { stroke: var(--accent); stroke-width: 6; }
+
+.guess .gs-shield { fill: color-mix(in srgb, var(--ink) 78%, var(--paper)); filter: drop-shadow(0 3px 2px rgb(var(--shadow) / 0.25)); transition: fill 0.3s; }
+.guess .gs-solution.open .gs-shield { fill: color-mix(in srgb, var(--ink) 10%, var(--paper-2)); }
+.guess .gs-q { font-family: var(--font-display); font-weight: 700; text-anchor: middle; fill: var(--paper); opacity: 0.85; }
+.guess .gs-result { font-family: var(--font-display); font-weight: 700; text-anchor: middle; }
+.guess .gs-result.won { fill: var(--moss); }
+.guess .gs-result.lost { fill: var(--coral); }
+
+.guess .gs-tray-bg { fill: color-mix(in srgb, var(--ink) 6%, var(--paper-2)); stroke: color-mix(in srgb, var(--ink) 12%, transparent); stroke-width: 2; }
+.guess .gs-tray-num { font-family: var(--font-ui); font-weight: 600; fill: var(--ink-3); text-anchor: end; pointer-events: none; }
+.guess .gs-hint circle { fill: var(--card); stroke: color-mix(in srgb, var(--gold) 70%, var(--ink)); stroke-width: 3; filter: drop-shadow(0 3px 2px rgb(var(--shadow) / 0.2)); }
+.guess .gs-hint path { fill: none; stroke: var(--ink-2); stroke-width: 4; stroke-linecap: round; }
+.guess .gs-hint .bulb { fill: color-mix(in srgb, var(--gold) 45%, var(--card)); stroke: color-mix(in srgb, var(--gold) 60%, var(--ink)); stroke-width: 3; }
+@media (hover: hover) { .guess .gs-hint:hover circle, .guess .gs-tray .gs-peg:hover circle:first-child { stroke: var(--accent); } }
+
+.guess.solved .gs-solution .gs-peg, .guess.solved .played .gs-mark { animation: win-pulse 0.9s ease-in-out 2; }
+.guess.still * { animation: none !important; }
