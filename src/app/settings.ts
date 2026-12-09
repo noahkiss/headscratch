@@ -6,8 +6,10 @@ let current: Settings = defaultSettings;
 const subs = new Set<(s: Settings) => void>();
 
 export async function initSettings() {
+  applyTheme();
   current = await loadSettings();
   applyTheme();
+  subs.forEach((f) => f(current));
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
 }
 

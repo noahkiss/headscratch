@@ -8,5 +8,5 @@ import { interceptLinks } from "./app/router";
 import { initSettings } from "./app/settings";
 
 interceptLinks();
-await initSettings();
 render(<App />, document.getElementById("app")!);
+void initSettings();
