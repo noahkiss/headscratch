@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+# Build one WebAssembly module per upstream game.
+#
+#   scripts/build-wasm.sh [game ...]     (default: every game)
+#
+# The submodule is never touched: its HEAD is exported to build/upstream,
+# patches/*.patch are applied there in name order, then emcc compiles it
+# with wasm/shim.c. Output: build/wasm/<game>.mjs and <game>.wasm.
+set -euo pipefail
+root="$(cd "$(dirname "$0")/.." && pwd)"
+dir="${EMSDK_DIR:-$root/.cache/emsdk}"
+if ! command -v emcc >/dev/null; then
+  if [ ! -f "$dir/emsdk_env.sh" ]; then
+    echo "emcc not found: run scripts/emsdk.sh first" >&2
+    exit 1
+  fi
+  # shellcheck disable=SC1091
+  source "$dir/emsdk_env.sh" >/dev/null 2>&1
+fi
+want="$(cat "$root/wasm/EMSDK_VERSION")"
+have="$(emcc -dumpversion)"
+if [ "$have" != "$want" ]; then
+  echo "emcc $have does not match wasm/EMSDK_VERSION $want" >&2
+  exit 1
+fi
+
+src="$root/build/upstream"
+obj="$root/build/obj"
+out="$root/build/wasm"
+rm -rf "$src" "$obj"
+mkdir -p "$src" "$obj" "$out"
+git -C "$root/upstream/puzzles" archive HEAD | tar -x -C "$src"
+for p in "$root"/patches/*.patch; do
+  [ -e "$p" ] || continue
+  echo "patch: $(basename "$p")"
+  patch -d "$src" -p1 --quiet --forward < "$p"
+done
+
+# The games, as upstream's CMakeLists.txt lists them.
+all_games() {
+  sed -n 's/^puzzle(\([a-z]*\)$/\1/p' "$src/CMakeLists.txt" | grep -v '^nullgame$'
+}
+if [ $# -gt 0 ]; then games=("$@"); else mapfile -t games < <(all_games); fi
+
+cflags=(-O2 -I"$src" -Wno-format -Wno-unused-command-line-argument)
+common=(combi divvy draw-poly dsf findloop grid latin laydomino loopgen
+        malloc matching midend misc penrose penrose-legacy random sort tdq
+        tree234 version hat spectre nullfe)
+objs=()
+for f in "${common[@]}"; do
+  emcc "${cflags[@]}" -c "$src/$f.c" -o "$obj/$f.o"
+  objs+=("$obj/$f.o")
+done
+emcc "${cflags[@]}" -c "$root/wasm/shim.c" -o "$obj/shim.o"
+objs+=("$obj/shim.o")
+
+ldflags=(
+  -sMODULARIZE -sEXPORT_ES6 -sEXPORT_NAME=createPuzzleCore
+  -sENVIRONMENT=web,worker,node -sALLOW_MEMORY_GROWTH
+  -sEXPORTED_FUNCTIONS=_malloc,_free
+  -sEXPORTED_RUNTIME_METHODS=ccall,UTF8ToString,stringToNewUTF8,getValue,setValue
+)
+for g in "${games[@]}"; do
+  emcc "${cflags[@]}" "$src/$g.c" "${objs[@]}" "${ldflags[@]}" -o "$out/$g.mjs"
+  echo "built: build/wasm/$g.mjs"
+done
+cp "$src/LICENCE" "$out/LICENCE"
