@@ -37,7 +37,7 @@ puzzles later. It builds to a static site for Cloudflare Pages.
   `EMCC_EXTRA="-sSAFE_HEAP=1 -sASSERTIONS=1"` makes a debug build.
 - `pnpm dev` serves the site on port 4417. `pnpm build` typechecks and builds to `dist/`.
 - `pnpm test` runs the tests (vitest). They need the modules built first.
-- `pnpm deploy` builds and uploads `dist/` to the Cloudflare Pages project `headscratch`. It
+- `pnpm run deploy` builds and uploads `dist/` to the Cloudflare Pages project `headscratch`. It
   needs `CLOUDFLARE_API_TOKEN` (Pages: Edit) and `CLOUDFLARE_ACCOUNT_ID` in the environment.
 - CI (`.github/workflows/ci.yml`) runs `pnpm build:ci`, which installs emscripten and
   builds everything, then `pnpm test`.
