@@ -16,7 +16,7 @@
 // Writes <out>.html, and <out>.png when Chrome is found ($CHROME, or the
 // usual install paths).
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { createServer } from "vite";
@@ -91,12 +91,23 @@ html, body { margin: 0; ${o.transparent ? "background: transparent !important; b
   const chrome = [process.env.CHROME, "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium"]
     .find((c) => c && existsSync(c));
   if (chrome) {
-    execFileSync(chrome, [
-      "--headless=new", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files",
-      `--window-size=${size},${size}`, `--screenshot=${out}.png`,
-      ...(o.transparent ? ["--default-background-color=00000000"] : []),
-      `file://${out}.html`,
-    ], { stdio: "ignore" });
+    // Chrome sometimes exits non-zero after writing the file, or fails when
+    // run back to back: retry, and trust the file.
+    for (let attempt = 1; ; attempt++) {
+      rmSync(`${out}.png`, { force: true });
+      try {
+        execFileSync(chrome, [
+          "--headless=new", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files",
+          `--window-size=${size},${size}`, `--screenshot=${out}.png`,
+          ...(o.transparent ? ["--default-background-color=00000000"] : []),
+          `file://${out}.html`,
+        ], { stdio: "ignore" });
+      } catch {
+        // checked below
+      }
+      if (existsSync(`${out}.png`)) break;
+      if (attempt === 3) throw new Error("Chrome did not write the screenshot");
+    }
     console.log(`${out}.png`);
   }
 } finally {

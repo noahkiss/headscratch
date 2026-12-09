@@ -29,6 +29,16 @@ export interface DragEvent {
   y0: number;
   phase: "start" | "move" | "end" | "cancel";
   secondary: boolean;
+  /** "mouse", "touch" or "pen", for games that treat them differently. */
+  pointerType: string;
+}
+
+export interface PressOptions {
+  /**
+   * Start a drag on pointer-down, with no movement threshold and no long
+   * press: for games where every press grabs a piece (Untangle, Pegs).
+   */
+  grabImmediately?: boolean;
 }
 
 const LONG_PRESS_MS = 450;
@@ -44,10 +54,11 @@ export function usePress(
   svg: { current: SVGSVGElement | null },
   onPress: (e: PressEvent) => void,
   onDrag?: (e: DragEvent) => void,
+  opts: PressOptions = {},
 ) {
   const st = useRef<{
     id: number; sx: number; sy: number; x0: number; y0: number;
-    secondary: boolean; shift: boolean; dragging: boolean; longFired: boolean; timer: number;
+    secondary: boolean; shift: boolean; dragging: boolean; longFired: boolean; timer: number; type: string;
   } | null>(null);
 
   const handlers = {
@@ -58,9 +69,12 @@ export function usePress(
       const secondary = e.button === 2 || e.ctrlKey;
       const s = {
         id: e.pointerId, sx: e.clientX, sy: e.clientY, x0: p.x, y0: p.y,
-        secondary, shift: e.shiftKey, dragging: false, longFired: false, timer: 0,
+        secondary, shift: e.shiftKey, dragging: false, longFired: false, timer: 0, type: e.pointerType,
       };
-      if (e.pointerType === "touch") {
+      if (opts.grabImmediately && onDrag) {
+        s.dragging = true;
+        onDrag({ x: p.x, y: p.y, x0: p.x, y0: p.y, phase: "start", secondary, pointerType: e.pointerType });
+      } else if (e.pointerType === "touch") {
         s.timer = window.setTimeout(() => {
           if (!st.current || st.current.dragging) return;
           st.current.longFired = true;
@@ -79,9 +93,9 @@ export function usePress(
       if (!s.dragging) {
         s.dragging = true;
         clearTimeout(s.timer);
-        onDrag?.({ x: s.x0, y: s.y0, x0: s.x0, y0: s.y0, phase: "start", secondary: s.secondary });
+        onDrag?.({ x: s.x0, y: s.y0, x0: s.x0, y0: s.y0, phase: "start", secondary: s.secondary, pointerType: s.type });
       }
-      onDrag?.({ x: p.x, y: p.y, x0: s.x0, y0: s.y0, phase: "move", secondary: s.secondary });
+      onDrag?.({ x: p.x, y: p.y, x0: s.x0, y0: s.y0, phase: "move", secondary: s.secondary, pointerType: s.type });
     },
     onPointerUp(e: TargetedPointerEvent<SVGSVGElement>) {
       const s = st.current;
@@ -90,7 +104,7 @@ export function usePress(
       st.current = null;
       if (s.longFired) return;
       const p = svg.current ? svgPoint(e, svg.current) : { x: s.x0, y: s.y0 };
-      if (s.dragging) onDrag?.({ x: p.x, y: p.y, x0: s.x0, y0: s.y0, phase: "end", secondary: s.secondary });
+      if (s.dragging) onDrag?.({ x: p.x, y: p.y, x0: s.x0, y0: s.y0, phase: "end", secondary: s.secondary, pointerType: s.type });
       else onPress({ x: s.x0, y: s.y0, secondary: s.secondary, long: false, shift: s.shift });
     },
     onPointerCancel(e: TargetedPointerEvent<SVGSVGElement>) {
@@ -98,7 +112,7 @@ export function usePress(
       if (!s || s.id !== e.pointerId) return;
       clearTimeout(s.timer);
       st.current = null;
-      if (s.dragging) onDrag?.({ x: s.x0, y: s.y0, x0: s.x0, y0: s.y0, phase: "cancel", secondary: s.secondary });
+      if (s.dragging) onDrag?.({ x: s.x0, y: s.y0, x0: s.x0, y0: s.y0, phase: "cancel", secondary: s.secondary, pointerType: s.type });
     },
     onContextMenu(e: Event) {
       e.preventDefault();

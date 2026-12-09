@@ -118,8 +118,10 @@ export function GamePage({ id }: { id: string }) {
   const finished = status !== 0;
 
   // The timer runs while the page is visible and the game is unfinished.
+  // Using Solve also stops it (some games stay at status 0 after a solve).
+  const solveUsed = !!session?.saved.usedSolve;
   useEffect(() => {
-    if (!session || finished) return;
+    if (!session || finished || solveUsed) return;
     let last = performance.now();
     const t = window.setInterval(() => {
       const now = performance.now();
@@ -130,7 +132,7 @@ export function GamePage({ id }: { id: string }) {
       last = now;
     }, 1000);
     return () => clearInterval(t);
-  }, [session, finished]);
+  }, [session, finished, solveUsed]);
 
   function changed(s: Session, what: string, before: unknown) {
     setPrev(before);
@@ -262,7 +264,7 @@ export function GamePage({ id }: { id: string }) {
           <button class="tool" onClick={redo} disabled={!session?.canRedo()}><Icon name="redo" /><span>Redo</span></button>
           <button class="tool" onClick={restart} disabled={!session?.canUndo()}><Icon name="restart" /><span>Restart</span></button>
           {core?.canSolve && (
-            <button class="tool" onClick={solve} disabled={!session || finished || !!busy}><Icon name="solve" /><span>Solve</span></button>
+            <button class="tool" onClick={solve} disabled={!session || finished || solveUsed || !!busy}><Icon name="solve" /><span>Solve</span></button>
           )}
           <button class="tool accent" onClick={() => core && session && startNew(core, session.params)} disabled={!!busy && !error}>
             <Icon name="new" /><span>New</span>
