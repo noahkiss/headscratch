@@ -1,0 +1,15 @@
+/* Slant */
+.slant .slant-sheet { fill: var(--card); stroke: color-mix(in srgb, var(--ink) 10%, transparent); stroke-width: 1.5; filter: drop-shadow(0 4px 3px rgb(var(--shadow) / 0.16)); }
+.slant .grid { stroke: color-mix(in srgb, var(--ink) 12%, var(--card)); stroke-width: 2; stroke-dasharray: 2 8; stroke-linecap: round; }
+.slant .frame { fill: none; stroke: color-mix(in srgb, var(--ink) 22%, var(--card)); stroke-width: 3; }
+.slant .slash { stroke: var(--ink); stroke-width: 13; stroke-linecap: round; transition: stroke 0.2s; }
+.slant .slash.err { stroke: var(--coral); }
+.slant .slash.ink-in { stroke-dasharray: 1; animation: slant-ink 0.16s var(--ease) both; }
+@keyframes slant-ink { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.slant .clue circle { fill: var(--card); stroke: var(--ink); stroke-width: 4; transition: fill 0.2s, stroke 0.2s; }
+.slant .clue text { font-family: var(--font-display); font-weight: 700; font-size: 36px; text-anchor: middle; fill: var(--ink); pointer-events: none; }
+.slant .clue.done circle { fill: var(--paper-2); stroke: var(--ink-3); }
+.slant .clue.done text { fill: var(--ink-3); }
+.slant .clue.err circle { fill: color-mix(in srgb, var(--coral) 16%, var(--card)); stroke: var(--coral); }
+.slant .clue.err text { fill: var(--coral); }
+.slant.solved .slash { stroke: var(--teal); animation: win-pulse 0.9s ease-in-out 2; }
