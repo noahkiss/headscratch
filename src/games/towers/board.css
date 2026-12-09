@@ -1,0 +1,25 @@
+/* Towers */
+.towers .frame { fill: var(--card); stroke: color-mix(in srgb, var(--ink) 12%, transparent); stroke-width: 1.5; filter: drop-shadow(0 4px 3px rgb(var(--shadow) / 0.18)); }
+.towers .cell { fill: var(--card); transition: fill 0.2s; }
+.towers .cell.related { fill: color-mix(in srgb, var(--teal) 7%, var(--card)); }
+.towers .lines line { stroke: color-mix(in srgb, var(--ink) 22%, var(--card)); stroke-width: 2; }
+.towers .outline { fill: none; stroke: var(--ink); stroke-width: 6; }
+.towers .text text, .towers .clues text { text-anchor: middle; pointer-events: none; }
+.towers .tower .block { fill: color-mix(in srgb, var(--sky) 20%, var(--card)); }
+.towers .tower text { fill: var(--teal); font-family: var(--font-display); font-weight: 600; }
+.towers .tower.given text { fill: var(--ink); font-weight: 800; }
+.towers .tower.given .block { fill: color-mix(in srgb, var(--ink) 12%, var(--card)); }
+.towers .tower.error text { fill: var(--coral); }
+.towers .tower.error .block { fill: color-mix(in srgb, var(--coral) 20%, var(--card)); }
+.towers .mark { fill: var(--ink-2); font-family: var(--font-ui); font-weight: 500; }
+.towers .clue circle { fill: var(--card); stroke: color-mix(in srgb, var(--gold) 70%, var(--card)); stroke-width: 3; filter: drop-shadow(0 2px 2px rgb(var(--shadow) / 0.15)); transition: fill 0.2s, opacity 0.2s; }
+.towers .clue text { fill: var(--ink); font-family: var(--font-display); font-weight: 700; }
+.towers .clue.done { opacity: 0.4; }
+.towers .clue.done circle { fill: var(--paper-2); stroke: color-mix(in srgb, var(--ink) 25%, var(--card)); }
+.towers .clue.error circle { fill: color-mix(in srgb, var(--coral) 18%, var(--card)); stroke: var(--coral); }
+.towers .clue.error text { fill: var(--coral); }
+.towers .selection .sel-fill { fill: color-mix(in srgb, var(--gold) 30%, var(--card)); stroke: var(--gold); stroke-width: 4; }
+.towers .selection.pencil .sel-fill { fill: color-mix(in srgb, var(--plum) 14%, var(--card)); stroke: var(--plum); stroke-dasharray: 10 6; }
+.towers.solved .tower text { fill: var(--moss); }
+.towers.solved .tower.given text { fill: var(--ink); }
+.towers.solved .tower, .towers.solved .clue { animation: win-pulse 0.9s ease-in-out 2; }

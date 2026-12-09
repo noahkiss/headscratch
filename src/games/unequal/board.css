@@ -1,0 +1,20 @@
+/* Unequal */
+.unequal .cell { transition: fill 0.2s; }
+.unequal .cell.given { fill: color-mix(in srgb, var(--ink) 6%, var(--card)); }
+.unequal .cell.related { fill: color-mix(in srgb, var(--teal) 8%, var(--card)); }
+.unequal .text text { text-anchor: middle; pointer-events: none; }
+.unequal .digit { fill: var(--teal); font-family: var(--font-display); font-weight: 600; }
+.unequal .digit.clue { fill: var(--ink); font-weight: 800; }
+.unequal .digit.error { fill: var(--coral); }
+.unequal .mark { fill: var(--ink-2); font-family: var(--font-ui); font-weight: 500; }
+.unequal .gt { fill: none; stroke: var(--plum); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.2s, opacity 0.2s; }
+.unequal .bar { fill: var(--plum); transition: fill 0.2s, opacity 0.2s; }
+.unequal .bar.missing { fill: none; stroke: var(--coral); stroke-width: 3; stroke-dasharray: 6 4; }
+.unequal .gt.spent { stroke: var(--ink-3); opacity: 0.45; }
+.unequal .bar.spent { fill: var(--ink-3); opacity: 0.45; }
+.unequal .gt.error { stroke: var(--coral); }
+.unequal .bar.error:not(.missing) { fill: var(--coral); }
+.unequal .selection .sel-fill { fill: color-mix(in srgb, var(--gold) 30%, var(--card)); stroke: var(--gold); stroke-width: 4; }
+.unequal .selection.pencil .sel-fill { fill: color-mix(in srgb, var(--plum) 14%, var(--card)); stroke: var(--plum); stroke-dasharray: 10 6; }
+.unequal.solved .digit { animation: win-pulse 0.9s ease-in-out 2; }
+.unequal.solved .digit:not(.clue) { fill: var(--moss); }

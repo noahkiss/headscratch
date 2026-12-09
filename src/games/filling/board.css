@@ -1,0 +1,15 @@
+/* Filling */
+.filling .frame { fill: var(--card); stroke: color-mix(in srgb, var(--ink) 12%, transparent); stroke-width: 1.5; filter: drop-shadow(0 4px 3px rgb(var(--shadow) / 0.18)); }
+.filling .cell { fill: var(--card); transition: fill 0.2s; }
+.filling .cell.empty { fill: color-mix(in srgb, var(--ink) 3%, var(--card)); }
+.filling .cell.correct { fill: color-mix(in srgb, var(--moss) 16%, var(--card)); }
+.filling .cell.error { fill: color-mix(in srgb, var(--coral) 20%, var(--card)); }
+.filling .cell.selected { fill: color-mix(in srgb, var(--gold) 38%, var(--card)); }
+.filling .thin line { stroke: color-mix(in srgb, var(--ink) 16%, var(--card)); stroke-width: 2; }
+.filling .thick line { stroke: var(--ink); stroke-width: 6; stroke-linecap: round; }
+.filling .outline { fill: none; stroke: var(--ink); stroke-width: 6; }
+.filling .digits text { text-anchor: middle; pointer-events: none; font-family: var(--font-display); }
+.filling .clue { fill: var(--ink); font-weight: 800; }
+.filling .user { fill: var(--teal); font-weight: 500; }
+.filling.solved .cell { fill: color-mix(in srgb, var(--moss) 14%, var(--card)); }
+.filling.solved .digits text { animation: win-pulse 0.9s ease-in-out 2; }
