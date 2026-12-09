@@ -1,0 +1,22 @@
+/* Sixteen */
+.sixteen .sx-tray {
+  fill: color-mix(in srgb, var(--ink) 7%, var(--paper-2));
+  stroke: color-mix(in srgb, var(--ink) 14%, transparent); stroke-width: 2;
+}
+.sixteen .sx-clip { overflow: hidden; }
+.sixteen .sx-tile .tile-bg { fill: color-mix(in srgb, var(--hue) 9%, var(--card)); stroke: color-mix(in srgb, var(--hue) 30%, transparent); stroke-width: 2; }
+.sixteen .sx-band { fill: color-mix(in srgb, var(--hue) 40%, var(--card)); transition: fill 0.25s; }
+.sixteen .sx-tile.home .sx-band { fill: var(--hue); }
+.sixteen .sx-tile text {
+  font-family: var(--font-display); font-size: 44px; font-weight: 600;
+  text-anchor: middle; fill: color-mix(in srgb, var(--hue) 45%, var(--ink));
+}
+.sixteen .sx-line { transform: translate(var(--dx), var(--dy)); }
+.sixteen .sx-line.slide { transform: none; animation: sx-slide 0.18s var(--ease) both; }
+@keyframes sx-slide { from { transform: translate(var(--dx), var(--dy)); } }
+.sixteen .sx-arrow circle { fill: var(--card); stroke: color-mix(in srgb, var(--ink) 14%, transparent); stroke-width: 1.5; filter: drop-shadow(0 2px 1.5px rgb(var(--shadow) / 0.16)); transition: fill 0.15s; }
+.sixteen .sx-arrow path { fill: none; stroke: color-mix(in srgb, var(--ink) 55%, var(--card)); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) { .sixteen .sx-arrow:hover circle { fill: color-mix(in srgb, var(--accent) 14%, var(--card)); } }
+.sixteen.solved .sx-tile { animation: win-pulse 0.9s ease-in-out 2; }
+.sixteen.solved .sx-band { fill: var(--hue); }
+.sixteen.solved .sx-arrow { opacity: 0.4; transition: opacity 0.4s; }
