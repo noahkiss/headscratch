@@ -1,0 +1,24 @@
+/* Bridges */
+.bridges .bridges-sheet { fill: color-mix(in srgb, var(--sky) 9%, var(--card)); stroke: color-mix(in srgb, var(--ink) 10%, transparent); stroke-width: 1.5; filter: drop-shadow(0 4px 3px rgb(var(--shadow) / 0.16)); }
+.bridges .pin { fill: color-mix(in srgb, var(--sky) 30%, var(--card)); }
+.bridges .span { stroke: var(--ink); stroke-width: 8; stroke-linecap: butt; transition: stroke 0.2s; }
+.bridges .span.locked { stroke: var(--ink-3); }
+.bridges .span.warn { stroke: var(--coral); }
+.bridges .nob { stroke: color-mix(in srgb, var(--ink) 45%, var(--card)); stroke-width: 5; stroke-linecap: round; fill: none; }
+.bridges .hint { stroke: color-mix(in srgb, var(--sky) 45%, transparent); stroke-width: 4; stroke-dasharray: 3 9; stroke-linecap: round; }
+.bridges .pending { stroke: color-mix(in srgb, var(--teal) 60%, transparent); stroke-width: 14; stroke-linecap: round; }
+.bridges .pending.cross { stroke: color-mix(in srgb, var(--ink-3) 60%, transparent); stroke-width: 6; stroke-dasharray: 10 10; }
+.bridges .isle circle { fill: var(--card); stroke: var(--ink); stroke-width: 4.5; filter: drop-shadow(0 3px 2px rgb(var(--shadow) / 0.22)); transition: fill 0.2s, stroke 0.2s; }
+.bridges .isle text { font-family: var(--font-display); font-weight: 700; font-size: 44px; text-anchor: middle; fill: var(--ink); pointer-events: none; }
+.bridges .isle.full circle { fill: color-mix(in srgb, var(--teal) 16%, var(--card)); stroke: var(--teal); }
+.bridges .isle.marked circle { fill: color-mix(in srgb, var(--ink) 14%, var(--card)); stroke: var(--ink-3); }
+.bridges .isle.marked text { fill: var(--ink-2); }
+.bridges .isle.warn circle { fill: color-mix(in srgb, var(--coral) 16%, var(--card)); stroke: var(--coral); }
+.bridges .isle.warn text { fill: var(--coral); }
+.bridges .isle.picked circle { stroke: var(--accent); stroke-width: 8; }
+.bridges .isle.cursor circle { stroke: var(--accent); stroke-width: 6; stroke-dasharray: 14 8; animation: march 1.2s linear infinite; }
+.bridges .isle.armed circle { fill: color-mix(in srgb, var(--accent) 22%, var(--card)); }
+.bridges.solved .span { stroke: var(--teal); animation: win-pulse 0.9s ease-in-out 2; }
+.bridges.solved .isle circle { animation: win-pulse 0.9s ease-in-out 2; }
+.bridges.solved .isle circle { fill: color-mix(in srgb, var(--teal) 16%, var(--card)); stroke: var(--teal); }
+.bridges.solved .isle text { fill: var(--ink); }
