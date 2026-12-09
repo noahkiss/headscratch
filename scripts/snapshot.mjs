@@ -50,7 +50,7 @@ try {
     o.params ??= t.params;
     if (t.seed) o.seed = t.seed;
     o.moves ??= t.moves ? JSON.stringify(t.moves) : undefined;
-    o.solve ??= t.solve ?? true;
+    o.solve ??= t.solve ?? core.canSolve;
   }
   const presets = core.presets();
   const params = o.params ?? presets[Number(o.preset ?? meta.defaultPreset ?? 0)].params;
