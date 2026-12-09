@@ -5,7 +5,8 @@ export default {
   category: "Logic grids",
   rules: [
     "Shade some squares black. Numbered squares always stay white.",
-    "A number says how many white squares it can see: itself, plus every white square in a straight line up, down, left and right, until a black square or the edge stops the view.",
+    "A number says how many white squares it can see, counting itself.",
+    "A square sees in straight lines up, down, left and right. A black square or the edge blocks the view.",
     "Two black squares may not touch side by side.",
     "All the white squares must join into one area, moving up, down, left and right.",
     "Dot a square to remember it is white.",

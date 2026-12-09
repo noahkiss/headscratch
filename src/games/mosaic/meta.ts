@@ -13,7 +13,8 @@ export default {
   controls: [
     "Tap a square to colour it, tap again to mark it empty, and once more to clear it.",
     "Long-press or right-click to go the other way: empty, then coloured, then clear.",
-    "Drag from a square along rows and columns: the first square changes as a tap would, and the drag paints its new mark over every blank square it crosses. Right-drag works the other way round.",
+    "Drag from a square to paint: the first square changes as a tap would, and the drag copies its new mark onto the blank squares it crosses.",
+    "Right-drag paints the way a right-click cycles.",
     "Keyboard: arrows move, Enter cycles forwards, Space cycles backwards.",
   ],
   defaultPreset: 1,
