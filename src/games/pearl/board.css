@@ -1,0 +1,19 @@
+/* Pearl. Black pearls stay dark and white pearls light in both themes. */
+.pearl-board { --pearl-black: var(--ink); --pearl-white: var(--card); }
+:root[data-theme="dark"] .pearl-board { --pearl-black: var(--paper); --pearl-white: var(--ink); }
+.pearl-board .pearl-sheet { fill: var(--card); stroke: color-mix(in srgb, var(--ink) 10%, transparent); stroke-width: 1.5; filter: drop-shadow(0 4px 3px rgb(var(--shadow) / 0.16)); }
+.pearl-board .cell { fill: none; stroke: color-mix(in srgb, var(--ink) 11%, var(--card)); stroke-width: 2; }
+.pearl-board .seg { stroke: var(--ink); stroke-width: 15; stroke-linecap: round; transition: stroke 0.2s; }
+.pearl-board .seg.err { stroke: var(--coral); }
+.pearl-board .seg.adding { stroke: color-mix(in srgb, var(--teal) 75%, transparent); stroke-width: 17; }
+.pearl-board .seg.lifting { stroke: color-mix(in srgb, var(--ink) 25%, transparent); stroke-dasharray: 6 10; }
+.pearl-board .mark { stroke: color-mix(in srgb, var(--ink) 55%, var(--card)); stroke-width: 4.5; stroke-linecap: round; fill: none; }
+.pearl-board .pearl .bead { stroke: var(--ink); stroke-width: 4; filter: drop-shadow(0 2px 1.5px rgb(var(--shadow) / 0.3)); }
+.pearl-board .pearl.black .bead { fill: var(--pearl-black); }
+.pearl-board .pearl.white .bead { fill: var(--pearl-white); }
+.pearl-board .pearl .shine { fill: var(--pearl-white); opacity: 0.4; pointer-events: none; }
+.pearl-board .pearl.white .shine { fill: var(--pearl-black); opacity: 0.1; }
+.pearl-board .pearl .halo { fill: color-mix(in srgb, var(--coral) 30%, transparent); stroke: var(--coral); stroke-width: 3; }
+.pearl-board .pearl.err .bead { stroke: var(--coral); }
+.pearl-board .kbd-anchor { fill: var(--accent); opacity: 0.6; pointer-events: none; }
+.pearl-board.solved .seg { stroke: var(--teal); animation: win-pulse 0.9s ease-in-out 2; }
