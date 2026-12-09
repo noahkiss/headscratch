@@ -1,0 +1,3 @@
+[submodule "upstream/puzzles"]
+	path = upstream/puzzles
+	url = https://git.tartarus.org/simon/puzzles.git
