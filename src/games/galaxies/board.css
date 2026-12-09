@@ -1,0 +1,29 @@
+/* Galaxies */
+.galaxies .hue0 { --hue: var(--teal); }
+.galaxies .hue1 { --hue: var(--gold); }
+.galaxies .hue2 { --hue: var(--sky); }
+.galaxies .hue3 { --hue: var(--rose); }
+.galaxies .hue4 { --hue: var(--moss); }
+.galaxies .hue5 { --hue: var(--coral); }
+
+.galaxies .gx-cell { fill: transparent; transition: fill 0.3s; }
+.galaxies .gx-cell.done { fill: color-mix(in srgb, var(--hue) 24%, var(--card)); }
+.galaxies .gx-cell.done.dark { fill: color-mix(in srgb, var(--ink) 70%, var(--card)); }
+.galaxies .gx-grid line { stroke: color-mix(in srgb, var(--ink) 24%, transparent); stroke-width: 2.5; stroke-dasharray: 2 9; stroke-linecap: round; }
+.galaxies .gx-edge { stroke: var(--ink); stroke-width: 9; stroke-linecap: round; }
+.galaxies .gx-frame { fill: none; stroke: var(--ink); stroke-width: 9; }
+
+.galaxies .gx-dot .halo { fill: color-mix(in srgb, var(--gold) 22%, transparent); transition: fill 0.3s; }
+.galaxies .gx-dot .core { fill: var(--card); stroke: var(--ink); stroke-width: 5; transition: fill 0.3s, stroke 0.3s; }
+.galaxies .gx-dot.done .halo { fill: color-mix(in srgb, var(--hue) 35%, transparent); }
+.galaxies .gx-dot.done .core { fill: var(--hue); stroke: color-mix(in srgb, var(--ink) 70%, var(--hue)); }
+.galaxies .gx-dot.dark .core { fill: var(--ink); }
+
+.galaxies .gx-arrow line { stroke: var(--plum); stroke-width: 7; stroke-linecap: round; }
+.galaxies .gx-arrow path { fill: var(--plum); stroke: var(--plum); stroke-width: 3; stroke-linejoin: round; }
+.galaxies .gx-ghost { pointer-events: none; }
+.galaxies .gx-ghost .gx-arrow line { stroke: var(--coral); }
+.galaxies .gx-ghost .gx-arrow path { fill: var(--coral); stroke: var(--coral); }
+.galaxies .gx-tether { stroke: var(--coral); stroke-width: 2.5; stroke-dasharray: 6 8; opacity: 0.6; }
+
+.galaxies.solved .gx-cell.done, .galaxies.solved .gx-dot { animation: win-pulse 0.9s ease-in-out 2; }
