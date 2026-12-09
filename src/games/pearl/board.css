@@ -5,8 +5,8 @@
 .pearl-board .cell { fill: none; stroke: color-mix(in srgb, var(--ink) 11%, var(--card)); stroke-width: 2; }
 .pearl-board .seg { stroke: var(--ink); stroke-width: 15; stroke-linecap: round; transition: stroke 0.2s; }
 .pearl-board .seg.err { stroke: var(--coral); }
-.pearl-board .seg.on { stroke: color-mix(in srgb, var(--teal) 75%, transparent); stroke-width: 17; }
-.pearl-board .seg.off { stroke: color-mix(in srgb, var(--ink) 25%, transparent); stroke-dasharray: 6 10; }
+.pearl-board .seg.adding { stroke: color-mix(in srgb, var(--teal) 75%, transparent); stroke-width: 17; }
+.pearl-board .seg.lifting { stroke: color-mix(in srgb, var(--ink) 25%, transparent); stroke-dasharray: 6 10; }
 .pearl-board .mark { stroke: color-mix(in srgb, var(--ink) 55%, var(--card)); stroke-width: 4.5; stroke-linecap: round; fill: none; }
 .pearl-board .pearl .bead { stroke: var(--ink); stroke-width: 4; filter: drop-shadow(0 2px 1.5px rgb(var(--shadow) / 0.3)); }
 .pearl-board .pearl.black .bead { fill: var(--pearl-black); }

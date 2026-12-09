@@ -45,8 +45,8 @@ export function extendPath(g: TracksGrid, path: number[], gx: number, gy: number
 }
 
 /**
- * The edge moves for a drag path. The first edge decides: lay track, or
- * lift it if the first edge already had track. Edges upstream would refuse
+ * The edge moves for a drag path. The first edge upstream lets change
+ * decides: lay track, or lift it if that edge had track. Edges upstream would refuse
  * now are left out. Returns one move per edge, in path order, so the
  * caller can fall back to a prefix if a later edge becomes illegal.
  */
@@ -59,8 +59,10 @@ export function pathMoves(g: TracksGrid, path: number[]): string[] {
     const sx = sp % w, sy = Math.floor(sp / w), dx = dp % w, dy = Math.floor(dp / w);
     const dir = dy > sy ? D : dy < sy ? U : dx > sx ? R : L;
     const has = (g.track[sp] & dir) !== 0;
+    // Fixed pieces cannot change: the first edge that can decides lay or lift.
+    if (!(g.canEdge[sp] & dir)) continue;
     if (lift === null) lift = has;
-    if (has !== lift || !(g.canEdge[sp] & dir)) continue;
+    if (has !== lift) continue;
     out.push(`${lift ? "t" : "T"}${CH[dir]}${sx},${sy}`);
   }
   return out;

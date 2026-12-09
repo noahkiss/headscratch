@@ -64,8 +64,10 @@ export function edgeIndex(g: GridJson): EdgeIndex {
         const vx = m.x - o.x, vy = m.y - o.y;
         const along = vx * dx + vy * dy;
         const across = Math.abs(vx * dy - vy * dx);
+        // The nearest edge inside a cone: on squares this zigzags between
+        // horizontal and vertical edges, so every edge can be reached.
         if (along <= 0.01 || across > along * 1.2) return;
-        const s = along + across * 2;
+        const s = Math.hypot(vx, vy) + (vx * dy - vy * dx) * 1e-3;
         if (s < score) { score = s; best = i; }
       });
       return best;

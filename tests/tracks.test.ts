@@ -78,6 +78,32 @@ describe("tracks", () => {
     expect(pathMoves(g, [y * g.w + 2, y * g.w + 1])).toEqual([`tL2,${y}`]);
   });
 
+  test("a drag that leaves a fixed piece along its rail lays track", () => {
+    const s = start();
+    const g = s.json<TracksState>();
+    const w = g.w;
+    // A clue square whose rail leads to a free square, and a way on from there.
+    for (let c = 0; c < w * g.h; c++) {
+      if (!(g.square[c] & S_CLUE)) continue;
+      for (const d of [R, L, D, 2]) {
+        const nx = (c % w) + (d === R ? 1 : d === L ? -1 : 0), ny = Math.floor(c / w) + (d === D ? 1 : d === 2 ? -1 : 0);
+        if (!(g.track[c] & d) || nx < 0 || ny < 0 || nx >= w || ny >= g.h) continue;
+        const n = ny * w + nx;
+        if (g.square[n] & S_CLUE) continue;
+        for (const [d2, dx, dy] of [[R, 1, 0], [L, -1, 0], [D, 0, 1], [2, 0, -1]]) {
+          const n2x = nx + dx, n2y = ny + dy;
+          if (n2y * w + n2x === c || !(g.canEdge[n] & d2) || n2x < 0 || n2y < 0 || n2x >= w || n2y >= g.h) continue;
+          const ms = pathMoves(g, [c, n, n2y * w + n2x]);
+          expect(ms).toHaveLength(1);
+          expect(ms[0]).toMatch(/^T/);
+          expect(s.apply(ms[0])).toBe(true);
+          return;
+        }
+      }
+    }
+    throw new Error("no clue square with a free neighbour");
+  });
+
   test("a right-drag crosses out a row of squares, as upstream", () => {
     const s = start();
     const g = s.json<TracksState>();

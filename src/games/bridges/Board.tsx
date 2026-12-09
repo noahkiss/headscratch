@@ -16,7 +16,7 @@ export default function BridgesBoard(p: BoardProps<BridgesState>) {
   const { w, h } = s;
   const svg = useRef<SVGSVGElement>(null);
   const map = useMemo(() => islandMap(s), [s]);
-  const [drag, setDrag] = useState<{ from: number; dir: number; cross: boolean } | null>(null);
+  const [drag, setDrag] = useState<{ from: number; dir: number; cross: boolean; left?: boolean } | null>(null);
   const dragRef = useRef(drag);
   dragRef.current = drag;
   const [cur, setCur] = useState<{ i: number; on: boolean; armed: boolean }>({ i: 0, on: false, armed: false });
@@ -71,12 +71,14 @@ export default function BridgesBoard(p: BoardProps<BridgesState>) {
         const c = centre(d.from);
         const inside = Math.abs(e.x - c.x) < C / 2 && Math.abs(e.y - c.y) < C / 2;
         const dir = inside ? -1 : dirOf(e.x - c.x, e.y - c.y);
-        if (dir !== d.dir) update({ ...d, dir });
+        if (dir !== d.dir || (!inside && !d.left)) update({ ...d, dir, left: d.left || !inside });
         return;
       }
       update(null);
       if (!d) return tap(e.x0, e.y0, e.secondary);
-      if (d.dir < 0) return; // dragged back onto the island: cancelled
+      // Never left the island: a tap. Left and came back: cancelled, as upstream.
+      if (!d.left) return tap(e.x0, e.y0, e.secondary);
+      if (d.dir < 0) return;
       const m = dragMove(s, d.from, d.dir, d.cross);
       if (m) p.move(m);
     },

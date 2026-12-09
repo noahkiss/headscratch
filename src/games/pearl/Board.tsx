@@ -132,7 +132,7 @@ export default function PearlBoard(p: BoardProps<PearlState>) {
         const on = s.lines[i] & d;
         const flip = preview ? preview[i] & d : 0;
         if (on || flip) {
-          const cls = flip ? (on ? "seg off" : "seg on") : `seg${s.errors[i] & d ? " err" : ""}`;
+          const cls = flip ? (on ? "seg lifting" : "seg adding") : `seg${s.errors[i] & d ? " err" : ""}`;
           segs.push(<line key={`s${i}-${d}`} class={cls} x1={cx} y1={cy} x2={ex} y2={ey} />);
         }
         // Each cross is stored on both sides; draw it once, from the cell right or below.

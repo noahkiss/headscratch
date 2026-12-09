@@ -93,6 +93,21 @@ describe("loopy", () => {
     expect(st.clueState.filter((_, i) => st.clues[i] >= 0).every((c) => c === 2)).toBe(true);
   });
 
+  test.each(["7x7t0de", "10x10t11dh", "10x10t16dh", "5x3t13dh", "12x10t1dh"])("arrow keys reach every edge on %s", (params) => {
+    const st = start(params).json<LoopyState>();
+    const ei = edgeIndex(st.grid);
+    const seen = new Set([0]);
+    const queue = [0];
+    while (queue.length) {
+      const e = queue.shift()!;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const n = ei.step(e, dx, dy);
+        if (n >= 0 && !seen.has(n)) { seen.add(n); queue.push(n); }
+      }
+    }
+    expect(seen.size).toBe(st.grid.edges.length);
+  });
+
   test("hit testing and keyboard steps find edges", () => {
     const st = start("7x7t0de").json<LoopyState>();
     const ei = edgeIndex(st.grid);
@@ -101,5 +116,10 @@ describe("loopy", () => {
     const right = ei.step(10, 1, 0);
     expect(right).toBeGreaterThanOrEqual(0);
     expect(ei.mid[right].x).toBeGreaterThan(m.x);
+    // From an inner horizontal edge, one press down reaches a vertical edge.
+    const d = st.grid.dots;
+    const flat = st.grid.edges.findIndex(([a, b, f1, f2]) => d[2 * a + 1] === d[2 * b + 1] && f1 >= 0 && f2 >= 0);
+    const [a, b] = st.grid.edges[ei.step(flat, 0, 1)];
+    expect(d[2 * a]).toBe(d[2 * b]);
   });
 });
