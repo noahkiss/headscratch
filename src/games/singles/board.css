@@ -1,0 +1,25 @@
+/* Singles */
+.singles { --wall: color-mix(in srgb, var(--ink) 86%, var(--paper)); --wall-text: var(--card); }
+:root[data-theme="dark"] .singles { --wall: color-mix(in srgb, var(--paper) 55%, rgb(var(--shadow))); --wall-text: var(--ink); }
+.singles .sg-frame { fill: color-mix(in srgb, var(--ink) 6%, var(--paper-2)); }
+.singles.impossible .sg-frame { fill: color-mix(in srgb, var(--coral) 25%, var(--paper-2)); }
+.singles .sg-bg {
+  fill: var(--card); stroke: color-mix(in srgb, var(--ink) 10%, transparent); stroke-width: 1.5;
+  filter: drop-shadow(0 3px 2px rgb(var(--shadow) / 0.16)); transition: fill 0.15s;
+}
+.singles .black .sg-bg { fill: var(--wall); filter: drop-shadow(0 3px 2px rgb(var(--shadow) / 0.28)); }
+.singles .black.bad .sg-bg { fill: color-mix(in srgb, var(--coral) 70%, var(--wall)); }
+.singles .circled .sg-bg { fill: color-mix(in srgb, var(--teal) 8%, var(--card)); }
+.singles .ring { fill: none; stroke: var(--teal); stroke-width: 6; }
+.singles .bad .ring { stroke: var(--coral); }
+.singles text {
+  font-family: var(--font-display); font-weight: 700; font-size: 54px;
+  text-anchor: middle; fill: var(--ink); pointer-events: none; transition: fill 0.15s, opacity 0.15s;
+}
+.singles text.wide { font-size: 46px; letter-spacing: -2px; }
+.singles .black text { fill: var(--wall-text); opacity: 0.3; }
+.singles .bad text { fill: var(--coral); opacity: 1; }
+.singles .black.bad text { fill: var(--wall-text); opacity: 0.7; }
+.singles .pop { animation: sg-pop 0.18s var(--ease); transform-box: fill-box; transform-origin: center; }
+@keyframes sg-pop { from { transform: scale(0.82); } }
+.singles.solved .plain .sg-bg, .singles.solved .circled .sg-bg { animation: win-pulse 0.9s ease-in-out 2; }
