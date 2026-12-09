@@ -1,0 +1,25 @@
+/* Tracks */
+.tracks .tracks-sheet { fill: color-mix(in srgb, var(--ink) 9%, var(--card)); stroke: color-mix(in srgb, var(--ink) 12%, transparent); stroke-width: 1.5; filter: drop-shadow(0 4px 3px rgb(var(--shadow) / 0.16)); }
+.tracks .sq { fill: var(--card); transition: fill 0.2s; }
+.tracks .sq.known { fill: color-mix(in srgb, var(--gold) 16%, var(--card)); }
+.tracks .sq.clue { fill: color-mix(in srgb, var(--gold) 26%, var(--card)); }
+.tracks .sleeper { stroke: color-mix(in srgb, var(--gold) 45%, var(--ink-3)); stroke-width: 8; stroke-linecap: round; fill: none; }
+.tracks .steel { stroke: var(--teal); stroke-width: 9; stroke-linecap: butt; fill: none; transition: stroke 0.2s; }
+.tracks .rail.fixed .steel { stroke: var(--ink); }
+.tracks .rail.err .steel { stroke: var(--coral); }
+.tracks .rail.adding .steel { stroke: color-mix(in srgb, var(--teal) 55%, transparent); }
+.tracks .rail.adding .sleeper { opacity: 0.5; }
+.tracks .rail.lifting { opacity: 0.35; }
+.tracks .cross { stroke: color-mix(in srgb, var(--ink) 55%, var(--card)); stroke-width: 6; stroke-linecap: round; fill: none; }
+.tracks .cross.big { stroke-width: 7; stroke: color-mix(in srgb, var(--ink) 35%, var(--card)); }
+.tracks .cross.pending { stroke: color-mix(in srgb, var(--teal) 60%, transparent); }
+.tracks .count circle { fill: none; stroke: none; }
+.tracks .count.err circle { fill: color-mix(in srgb, var(--coral) 16%, transparent); stroke: var(--coral); stroke-width: 3; }
+.tracks text { font-family: var(--font-display); font-weight: 700; font-size: 40px; text-anchor: middle; fill: var(--ink); pointer-events: none; }
+.tracks .count.err text { fill: var(--coral); }
+.tracks .end-label { font-size: 34px; fill: var(--ink-2); font-style: italic; }
+.tracks .tracks-cursor { fill: none; stroke: var(--accent); stroke-width: 5; stroke-dasharray: 12 7; animation: march 1.2s linear infinite; pointer-events: none; }
+.tracks.solved .rail .steel { stroke: var(--gold); animation: tracks-run 0.5s ease-in-out both; animation-delay: calc(var(--order, 0) * 0.8s); }
+.tracks.solved.still .rail .steel { animation: none; }
+@keyframes tracks-run { 0% { stroke: var(--teal); } 50% { stroke: var(--card); filter: brightness(1.4); } 100% { stroke: var(--gold); } }
+.tracks.solved .cross { opacity: 0.3; transition: opacity 0.6s; }
