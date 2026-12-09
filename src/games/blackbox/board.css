@@ -1,0 +1,61 @@
+/* Black Box */
+.blackbox .bb-box {
+  fill: color-mix(in srgb, var(--ink) 14%, var(--paper-2));
+  stroke: color-mix(in srgb, var(--ink) 45%, transparent); stroke-width: 4;
+  filter: drop-shadow(0 3px 3px rgb(var(--shadow) / 0.2));
+}
+.blackbox .bb-slot {
+  fill: color-mix(in srgb, var(--ink) 5%, var(--paper-2));
+  stroke: color-mix(in srgb, var(--ink) 16%, transparent); stroke-width: 2;
+  transition: fill 0.2s;
+}
+@media (hover: hover) { .blackbox:not(.revealed) .bb-cell:hover .bb-slot { fill: color-mix(in srgb, var(--sky) 14%, var(--paper-2)); } }
+.blackbox .bb-cell.locked .bb-slot { fill: color-mix(in srgb, var(--ink) 22%, var(--paper-2)); stroke-dasharray: 8 6; }
+.blackbox .bb-dot { fill: color-mix(in srgb, var(--ink) 22%, transparent); }
+.blackbox .bb-cell.locked .bb-dot { fill: transparent; }
+
+.blackbox .bb-ball circle { fill: var(--ink); }
+.blackbox .bb-ball .shine { fill: var(--card); opacity: 0.55; }
+.blackbox .bb-ball.guess { animation: bb-drop 0.22s var(--ease); transform-box: fill-box; transform-origin: center; }
+.blackbox .bb-ball.right circle:first-child { fill: var(--moss); stroke: var(--ink); stroke-width: 4; }
+.blackbox .bb-ball.missed circle:first-child { fill: var(--coral); }
+.blackbox .bb-ball.wrong circle:first-child { fill: color-mix(in srgb, var(--ink) 55%, var(--paper-2)); }
+.blackbox .bb-cross { stroke: var(--coral); stroke-width: 9; stroke-linecap: round; }
+@keyframes bb-drop { from { transform: scale(0.4); opacity: 0; } }
+
+.blackbox .bb-port text { font-family: var(--font-display); font-weight: 700; text-anchor: middle; pointer-events: none; fill: var(--ink); }
+.blackbox .bb-arrow { fill: none; stroke: color-mix(in srgb, var(--ink) 30%, transparent); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) { .blackbox:not(.revealed) .bb-port.unfired:hover .bb-arrow { stroke: var(--teal); } }
+.blackbox .bb-badge { fill: transparent; transition: fill 0.2s, transform 0.2s; transform-box: fill-box; transform-origin: center; }
+.blackbox .pair .bb-badge { fill: color-mix(in srgb, var(--pc) 22%, var(--card)); stroke: var(--pc); stroke-width: 3; }
+.blackbox .pair text { fill: color-mix(in srgb, var(--pc) 70%, var(--ink)); }
+.blackbox .p0 { --pc: var(--teal); }
+.blackbox .p1 { --pc: var(--sky); }
+.blackbox .p2 { --pc: var(--plum); }
+.blackbox .p3 { --pc: var(--rose); }
+.blackbox .p4 { --pc: var(--moss); }
+.blackbox .p5 { --pc: var(--gold); }
+.blackbox .hit .bb-badge { fill: var(--ink); }
+.blackbox .hit text { fill: var(--card); }
+.blackbox .reflect .bb-badge { fill: color-mix(in srgb, var(--gold) 30%, var(--card)); stroke: var(--gold); stroke-width: 3; }
+.blackbox .bb-port.lit .bb-badge { transform: scale(1.18); filter: drop-shadow(0 0 6px var(--pc, var(--gold))); }
+.blackbox .pair.lit .bb-badge { fill: var(--pc); }
+.blackbox .pair.lit text { fill: var(--card); }
+.blackbox .bb-port.omitted text { fill: var(--coral); }
+.blackbox .bb-port.omitted .bb-badge { stroke: var(--coral); stroke-dasharray: 7 5; }
+.blackbox .bb-wrong-ring { fill: none; stroke: var(--coral); stroke-width: 6; animation: bb-ring 0.9s ease-in-out 2; }
+@keyframes bb-ring { 50% { stroke-width: 11; } }
+
+.blackbox .bb-corner text { font-family: var(--font-display); font-weight: 700; text-anchor: middle; fill: var(--ink-2); pointer-events: none; }
+.blackbox .bb-corner text.of { font-family: var(--font-ui); font-weight: 600; fill: var(--ink-3); }
+.blackbox .bb-corner circle { fill: var(--gold); stroke: color-mix(in srgb, var(--ink) 55%, var(--gold)); stroke-width: 4; }
+.blackbox .bb-corner path { fill: none; stroke: var(--card); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.blackbox .bb-corner .bb-check-halo { fill: none; stroke: var(--gold); stroke-width: 3; opacity: 0.6; animation: bb-halo 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes bb-halo { 50% { transform: scale(1.12); opacity: 0.1; } }
+.blackbox .bb-corner.check { cursor: pointer; filter: drop-shadow(0 3px 2px rgb(var(--shadow) / 0.25)); }
+.blackbox .bb-corner.result.good circle { fill: var(--moss); stroke: color-mix(in srgb, var(--ink) 50%, var(--moss)); }
+.blackbox .bb-corner.result.bad circle { fill: var(--coral); stroke: color-mix(in srgb, var(--ink) 50%, var(--coral)); }
+.blackbox.just-wrong .bb-box { stroke: var(--coral); }
+
+.blackbox.solved .bb-ball, .blackbox.solved .bb-badge { animation: win-pulse 0.9s ease-in-out 2; }
+.blackbox.still * { animation: none !important; }

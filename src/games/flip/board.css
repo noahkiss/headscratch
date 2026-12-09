@@ -1,0 +1,31 @@
+/* Flip */
+.flip .fp-face { stroke-width: 2; transition: fill 0.2s; }
+.flip .lit .fp-face {
+  fill: color-mix(in srgb, var(--gold) 80%, var(--card));
+  stroke: color-mix(in srgb, var(--ink) 25%, var(--gold));
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--gold) 55%, transparent)) drop-shadow(0 3px 2px rgb(var(--shadow) / 0.2));
+}
+.flip .dark .fp-face {
+  fill: color-mix(in srgb, var(--ink) 18%, var(--paper-2));
+  stroke: color-mix(in srgb, var(--ink) 22%, transparent);
+  filter: drop-shadow(0 2px 1px rgb(var(--shadow) / 0.15));
+}
+@media (hover: hover) { .flip .fp-sq:hover .fp-face { stroke: var(--accent); stroke-width: 4; } }
+.flip .fp-map rect { pointer-events: none; }
+.flip .fp-map .self { fill: color-mix(in srgb, black 62%, var(--gold)); }
+.flip .fp-map .other { fill: none; stroke: color-mix(in srgb, black 55%, var(--gold)); stroke-width: 2.5; }
+.flip .dark .fp-map .self { fill: color-mix(in srgb, var(--ink) 45%, transparent); }
+.flip .dark .fp-map .other { stroke: color-mix(in srgb, var(--ink) 40%, transparent); }
+.flip .fp-hint { fill: none; stroke: var(--coral); stroke-width: 6; stroke-dasharray: 12 7; animation: march 1.2s linear infinite; pointer-events: none; }
+.flip .turned { animation: fp-turn 0.32s var(--ease) backwards; transform-box: fill-box; transform-origin: center; }
+@keyframes fp-turn { 0% { transform: scaleX(0.05) skewY(12deg); } 60% { transform: scaleX(1.06); } }
+
+.flip .fp-head text { font-family: var(--font-display); font-weight: 700; }
+.flip .fp-label { font-family: var(--font-ui) !important; font-weight: 600 !important; fill: var(--ink-3); letter-spacing: 0.08em; }
+.flip .fp-moves { fill: var(--ink); }
+.flip .fp-note { text-anchor: end; fill: var(--ink-2); }
+.flip .fp-note.hinting { fill: var(--coral); }
+.flip.solved .fp-note { fill: var(--moss); }
+
+.flip.solved .fp-face { animation: win-pulse 0.9s ease-in-out 2; }
+.flip.still * { animation: none !important; }
