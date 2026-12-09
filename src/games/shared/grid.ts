@@ -27,7 +27,7 @@ export function gridGeometry(g: GridJson, pad = g.tilesize * 0.25): GridGeometry
   const hit = cache.get(g);
   if (hit) return hit;
   // The same grid comes back as a new object after every move: reuse by content.
-  const key = `${g.bounds.join(",")}:${g.faces.length}:${g.dots.length}:${g.dots.slice(0, 12).join(",")}`;
+  const key = `${pad}:${g.bounds.join(",")}:${g.faces.length}:${g.dots.length}:${g.dots.slice(0, 12).join(",")}`;
   const known = byKey.get(key);
   if (known) {
     cache.set(g, known);
