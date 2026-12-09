@@ -1,0 +1,27 @@
+/* Mines */
+.mines .mine-tile polygon { stroke: var(--paper); stroke-width: calc(var(--ts) * 0.06); stroke-linejoin: round; transition: fill 0.2s; }
+.mines .covered polygon { fill: color-mix(in srgb, var(--sky) 55%, var(--card)); }
+@media (hover: hover) { .mines .covered:hover polygon { fill: color-mix(in srgb, var(--sky) 70%, var(--card)); } }
+.mines .open polygon { fill: var(--card); }
+.mines .open.n0 polygon { fill: var(--paper-2); }
+.mines .mine polygon { fill: color-mix(in srgb, var(--coral) 25%, var(--card)); }
+.mines .hit polygon { fill: var(--coral); }
+.mines .start polygon { fill: color-mix(in srgb, var(--gold) 60%, var(--card)); }
+.mines text { font-family: var(--font-display); font-weight: 700; text-anchor: middle; pointer-events: none; }
+.mines .n1 text { fill: var(--sky); }
+.mines .n2 text { fill: var(--moss); }
+.mines .n3 text { fill: var(--coral); }
+.mines .n4 text { fill: var(--plum); }
+.mines .n5 text { fill: var(--rose); }
+.mines .n6 text { fill: var(--teal); }
+.mines .n7 text, .mines .n8 text { fill: var(--ink); }
+.mines text.q { fill: var(--card); }
+.mines .flag-pole { stroke: var(--ink); stroke-width: calc(var(--ts) * 0.06); stroke-linecap: round; }
+.mines .flag-cloth { fill: var(--coral); }
+.mines .mine-icon path { stroke: var(--ink); stroke-width: calc(var(--ts) * 0.07); stroke-linecap: round; }
+.mines .mine-icon circle { fill: var(--ink); }
+.mines .mine-icon .shine { fill: var(--card); opacity: 0.7; }
+.mines .cross { stroke: var(--coral); stroke-width: calc(var(--ts) * 0.08); stroke-linecap: round; }
+.mines .flag { animation: drop 0.25s var(--ease); transform-box: fill-box; transform-origin: bottom; }
+@keyframes drop { from { transform: scaleY(0.2); } }
+.mines.solved .covered polygon, .mines.solved .open polygon { animation: win-pulse 0.9s ease-in-out 2; }

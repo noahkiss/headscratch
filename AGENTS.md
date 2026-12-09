@@ -13,11 +13,17 @@ puzzles later. It builds to a static site for Cloudflare Pages.
   hints, and checks that a solution is unique. Headscratch does not rewrite a generator or a
   solver.
 - `wasm/shim.c` wraps one game's `game` struct in a small C API, without the midend or
-  drawing. `wasm/core.mjs` is its JavaScript API. Each game builds to its own module,
-  `build/wasm/<game>.mjs` and `.wasm`.
+  drawing. `src/core/core.ts` is its TypeScript API. Each game builds to its own module,
+  `build/wasm/<game>.mjs` and `.wasm`, loaded on first play.
+- **Boards read upstream's state, never re-implement rules.** `wasm/games/<game>-state.c`
+  includes upstream's `<game>.c` and prints its `game_state` as JSON (`wasm/hsjson.h`).
+  The board draws that JSON and sends upstream move strings; upstream's `execute_move`
+  decides what a move does.
+- The site is Preact + TypeScript on Vite. Generation and solving run in a Web Worker
+  (`src/core/worker.ts`); moves and state run on the main thread (`src/play/session.ts`).
 - **Each game's board is new TypeScript.** Rendering, input, animation and win display
-  are Headscratch's own. A game reads the puzzle from upstream's game description string and
-  asks the WebAssembly core to validate and solve.
+  are Headscratch's own. The shared game interface is `src/games/types.ts`; how to port a
+  game is in `docs/porting.md`.
 - **Progress stays in the browser** (IndexedDB), with export and import. No server and
   no account.
 - The build output is static files: no server code, no runtime CDN. Fonts, icons and
@@ -27,8 +33,12 @@ puzzles later. It builds to a static site for Cloudflare Pages.
 
 - `scripts/emsdk.sh` installs the emscripten version pinned in `wasm/EMSDK_VERSION`.
   It goes in `.cache/emsdk`, or in `$EMSDK_DIR` when set.
-- `scripts/build-wasm.sh [game ...]` builds the WebAssembly modules (default: every game).
-- `node --test 'tests/*.test.mjs'` runs the tests. They need the modules built first.
+- `pnpm wasm [game ...]` builds the WebAssembly modules (default: every game).
+  `EMCC_EXTRA="-sSAFE_HEAP=1 -sASSERTIONS=1"` makes a debug build.
+- `pnpm dev` serves the site on port 4417. `pnpm build` typechecks and builds to `dist/`.
+- `pnpm test` runs the tests (vitest). They need the modules built first.
+- CI (`.github/workflows/ci.yml`) runs `pnpm build:ci`, which installs emscripten and
+  builds everything, then `pnpm test`.
 
 ## Conventions
 

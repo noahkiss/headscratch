@@ -231,6 +231,48 @@ API char *hs_solve(const game_state *orig, const game_state *curr,
     return move;
 }
 
+/*
+ * The game's state as JSON, for the TypeScript board. Each game defines
+ * this in wasm/games/<game>-state.c; opts carries game-specific "k=v;k=v"
+ * options. Games without an exporter return NULL.
+ */
+__attribute__((weak)) char *hs_export_state(const game_state *s,
+                                             const char *opts)
+{
+    return NULL;
+}
+
+API char *hs_state_json(const game_state *s, const char *opts)
+{
+    return hs_export_state(s, opts ? opts : "");
+}
+
+/*
+ * Mines makes its layout on the first click and hands the real game
+ * description to the midend. Games are built with the midend call
+ * renamed to this function (see scripts/build-wasm.sh), which keeps the
+ * latest description for hs_take_superseded_desc.
+ */
+static char *superseded_desc, *superseded_privdesc;
+
+void hs_supersede_game_desc(midend *me, const char *desc, const char *privdesc)
+{
+    sfree(superseded_desc);
+    sfree(superseded_privdesc);
+    superseded_desc = dupstr(desc);
+    superseded_privdesc = privdesc ? dupstr(privdesc) : NULL;
+}
+
+/* The description a move superseded, or NULL; clears it. */
+API char *hs_take_superseded_desc(char **privdesc_out)
+{
+    char *d = superseded_desc;
+    if (privdesc_out) *privdesc_out = superseded_privdesc;
+    else sfree(superseded_privdesc);
+    superseded_desc = superseded_privdesc = NULL;
+    return d;
+}
+
 /* Text rendering of a state, or NULL if the game cannot format it. */
 API char *hs_text_format(const char *encoded, const game_state *s)
 {

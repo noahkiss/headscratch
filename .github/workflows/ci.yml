@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**/*.md', 'docs/**', 'LICENSE', '.claude/**']
+  pull_request:
+    paths-ignore: ['**/*.md', 'docs/**', 'LICENSE', '.claude/**']
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  ci:
+    permissions:
+      contents: read
+    uses: noahkiss/workflows/.github/workflows/node-ci.yml@main
+    with:
+      # build:ci installs the pinned emscripten, builds the WebAssembly
+      # modules, typechecks and builds the site; the tests need the modules.
+      scripts: |
+        build:ci
+        test
+      timeout-minutes: 25

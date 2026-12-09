@@ -1,0 +1,13 @@
+/* Net */
+.net .tile-bg { transition: fill 0.25s; }
+.net .locked .tile-bg { fill: color-mix(in srgb, var(--ink) 9%, var(--card)); stroke: color-mix(in srgb, var(--ink) 25%, transparent); }
+.net .pipe { stroke: color-mix(in srgb, var(--ink) 38%, var(--card)); stroke-width: 20; stroke-linecap: round; transition: stroke 0.25s; }
+.net .pipe-core { stroke: transparent; stroke-width: 7; stroke-linecap: round; transition: stroke 0.25s; }
+.net .active .pipe { stroke: var(--teal); }
+.net .active .pipe-core { stroke: color-mix(in srgb, white 55%, var(--teal-2)); }
+.net .pipe.loop { stroke: var(--coral) !important; }
+.net .terminal { fill: var(--card); stroke: color-mix(in srgb, var(--ink) 38%, var(--card)); stroke-width: 7; transition: fill 0.25s, stroke 0.25s; }
+.net .active .terminal { fill: var(--gold); stroke: var(--teal); }
+.net .source { fill: var(--gold); stroke: color-mix(in srgb, var(--ink) 60%, var(--gold)); stroke-width: 4; filter: drop-shadow(0 0 8px color-mix(in srgb, var(--gold) 70%, transparent)); }
+.net .barrier { stroke: var(--coral); stroke-width: 9; stroke-linecap: round; }
+.net.solved .pipe, .net.solved .terminal { animation: win-pulse 0.9s ease-in-out 2; }

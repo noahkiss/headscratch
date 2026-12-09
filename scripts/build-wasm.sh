@@ -26,6 +26,10 @@ if [ "$have" != "$want" ]; then
   exit 1
 fi
 
+if [ ! -f "$root/upstream/puzzles/CMakeLists.txt" ]; then
+  git -C "$root" submodule update --init upstream/puzzles
+fi
+
 src="$root/build/upstream"
 obj="$root/build/obj"
 out="$root/build/wasm"
@@ -67,8 +71,15 @@ ldflags=(
   -sEXPORTED_FUNCTIONS=_malloc,_free
   -sEXPORTED_RUNTIME_METHODS=ccall,UTF8ToString,stringToNewUTF8,getValue,setValue
 )
+# A game with an exporter in wasm/games/<game>-state.c compiles that file, which
+# includes upstream's <game>.c. The midend's supersede call is renamed so
+# the shim can keep Mines' real description.
+gflags=(-I"$root/wasm" -Dmidend_supersede_game_desc=hs_supersede_game_desc)
 for g in "${games[@]}"; do
-  emcc "${cflags[@]}" "$src/$g.c" "${objs[@]}" "${ldflags[@]}" -o "$out/$g.mjs"
+  gsrc="$src/$g.c"
+  [ -f "$root/wasm/games/$g-state.c" ] && gsrc="$root/wasm/games/$g-state.c"
+  emcc "${cflags[@]}" "${gflags[@]}" "$gsrc" "${objs[@]}" "${ldflags[@]}" -o "$out/$g.mjs"
   echo "built: build/wasm/$g.mjs"
 done
 cp "$src/LICENCE" "$out/LICENCE"
+node "$root/scripts/puzzle-list.mjs" "$src/CMakeLists.txt" > "$out/puzzles.json"
