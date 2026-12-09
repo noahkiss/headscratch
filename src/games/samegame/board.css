@@ -1,0 +1,39 @@
+/* Same Game */
+.samegame .c1 { --tc: var(--coral); }
+.samegame .c2 { --tc: var(--gold); }
+.samegame .c3 { --tc: var(--sky); }
+.samegame .c4 { --tc: var(--moss); }
+.samegame .c5 { --tc: var(--plum); }
+.samegame .c6 { --tc: var(--teal); }
+.samegame .c7 { --tc: var(--rose); }
+.samegame .c8 { --tc: color-mix(in srgb, var(--ink) 70%, var(--paper)); }
+.samegame .c9 { --tc: color-mix(in srgb, var(--coral) 50%, var(--gold)); }
+
+.samegame .sg-well { fill: color-mix(in srgb, var(--ink) 6%, var(--paper-2)); stroke: color-mix(in srgb, var(--ink) 12%, transparent); stroke-width: 2; }
+.samegame .sg-tile {
+  fill: var(--tc);
+  transition: fill 0.15s, opacity 0.15s;
+}
+.samegame .sg-pieces { filter: drop-shadow(0 3px 2px rgb(var(--shadow) / 0.25)); }
+.samegame .sg-joins rect { fill: var(--tc); transition: fill 0.15s, opacity 0.15s; }
+.samegame .sg-glyph { fill: color-mix(in srgb, white 55%, var(--tc)); opacity: 0.7; pointer-events: none; }
+.samegame .sg-glyph.line { fill: none; stroke: color-mix(in srgb, white 55%, var(--tc)); stroke-width: 5; stroke-linecap: round; }
+.samegame.selecting .sg-c:not(.sel) .sg-tile, .samegame.selecting .sg-joins rect:not(.sel) { opacity: 0.55; }
+.samegame .sel .sg-tile, .samegame .sg-joins rect.sel { fill: color-mix(in srgb, white 22%, var(--tc)); }
+.samegame .sel { animation: sg-lift 0.2s var(--ease); }
+@keyframes sg-lift { 50% { transform: translateY(-3px); } }
+@media (hover: hover) { .samegame:not(.selecting) .sg-c:hover .sg-tile { fill: color-mix(in srgb, white 15%, var(--tc)); } }
+.samegame .fall { animation: sg-fall 0.28s var(--ease) backwards; }
+@keyframes sg-late { from { opacity: 0; } }
+.samegame .sg-joins rect.late { animation: sg-late 0.12s 0.26s backwards; }
+@keyframes sg-fall { from { transform: translate(var(--dx), var(--dy)); } }
+
+.samegame .sg-head text { font-family: var(--font-display); font-weight: 700; }
+.samegame .sg-score-label { font-family: var(--font-ui) !important; font-weight: 600 !important; fill: var(--ink-3); letter-spacing: 0.08em; }
+.samegame .sg-score { fill: var(--ink); }
+.samegame .sg-note { text-anchor: end; fill: var(--ink-2); font-weight: 600 !important; }
+.samegame .sg-note.live { fill: var(--accent); }
+.samegame.stuck .sg-note { fill: var(--coral); }
+.samegame.solved .sg-note { fill: var(--moss); }
+
+.samegame.still * { animation: none !important; }
