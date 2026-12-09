@@ -1,0 +1,42 @@
+/* Flood */
+.flood .c0 { --fc: var(--coral); }
+.flood .c1 { --fc: var(--gold); }
+.flood .c2 { --fc: var(--moss); }
+.flood .c3 { --fc: var(--sky); }
+.flood .c4 { --fc: var(--plum); }
+.flood .c5 { --fc: var(--rose); }
+.flood .c6 { --fc: var(--teal); }
+.flood .c7 { --fc: color-mix(in srgb, var(--ink) 70%, var(--paper)); }
+.flood .c8 { --fc: var(--paper-2); }
+.flood .c9 { --fc: color-mix(in srgb, var(--coral) 50%, var(--gold)); }
+
+.flood .fl-cell { fill: var(--fc); transition: fill 0.25s; }
+.flood .fl-cell.joined { animation: fl-join 0.35s var(--ease) backwards; transform-box: fill-box; transform-origin: center; }
+@keyframes fl-join { from { transform: scale(0.55); filter: brightness(1.4); } }
+.flood .fl-seam { stroke: color-mix(in srgb, var(--ink) 22%, transparent); stroke-width: 2; }
+.flood .fl-rim { fill: none; stroke: color-mix(in srgb, white 88%, var(--ink)); stroke-width: 7; stroke-linecap: round; filter: drop-shadow(0 0 3px rgb(var(--shadow) / 0.5)); }
+.flood .fl-frame { fill: none; stroke: color-mix(in srgb, var(--ink) 35%, transparent); stroke-width: 4; }
+.flood .fl-grid { filter: drop-shadow(0 3px 3px rgb(var(--shadow) / 0.2)); }
+.flood .fl-source { fill: color-mix(in srgb, white 88%, var(--ink)); stroke: color-mix(in srgb, black 70%, var(--ink)); stroke-width: 4; pointer-events: none; }
+.flood .fl-hint { fill: color-mix(in srgb, white 88%, var(--ink)); stroke: color-mix(in srgb, black 70%, var(--ink)); stroke-width: 4; animation: fl-glow 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; pointer-events: none; }
+@keyframes fl-glow { 50% { transform: scale(1.35); opacity: 0.6; } }
+
+.flood .fl-head text { font-family: var(--font-display); font-weight: 700; }
+.flood .fl-label { font-family: var(--font-ui) !important; font-weight: 600 !important; fill: var(--ink-3); letter-spacing: 0.08em; }
+.flood .fl-moves { fill: var(--ink); }
+.flood .fl-limit { fill: var(--ink-3); }
+.flood .fl-note { text-anchor: end; fill: var(--ink-2); }
+.flood.hinting .fl-note { fill: var(--accent); }
+.flood.failed .fl-note { fill: var(--coral); }
+.flood.solved .fl-note { fill: var(--moss); }
+
+.flood .fl-swatch { fill: var(--fc); stroke: color-mix(in srgb, var(--ink) 30%, var(--fc)); stroke-width: 3; filter: drop-shadow(0 3px 2px rgb(var(--shadow) / 0.25)); transition: opacity 0.2s, transform 0.2s; transform-box: fill-box; transform-origin: center; }
+.flood .fl-btn text { font-family: var(--font-display); font-weight: 700; text-anchor: middle; fill: var(--card); opacity: 0.85; pointer-events: none; }
+.flood .fl-btn.c1 text, .flood .fl-btn.c8 text, .flood .fl-btn.c9 text { fill: var(--ink); }
+.flood .fl-btn.here .fl-swatch { opacity: 0.35; transform: scale(0.8); }
+.flood .fl-btn.here text { opacity: 0.4; }
+@media (hover: hover) { .flood .fl-btn:not(.here):hover .fl-swatch { stroke: var(--ink); } }
+.flood .fl-next-ring { fill: none; stroke: var(--accent); stroke-width: 6; stroke-dasharray: 14 8; animation: march 1.2s linear infinite; }
+
+.flood.solved .fl-cell { animation: win-pulse 0.9s ease-in-out 2; }
+.flood.still * { animation: none !important; }
