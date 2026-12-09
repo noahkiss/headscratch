@@ -6,6 +6,8 @@
 # The submodule is never touched: its HEAD is exported to build/upstream,
 # patches/*.patch are applied there in name order, then emcc compiles it
 # with wasm/shim.c. Output: build/wasm/<game>.mjs and <game>.wasm.
+# EMCC_EXTRA adds flags to every emcc call, for example a debug build:
+#   EMCC_EXTRA="-sSAFE_HEAP=1 -sASSERTIONS=1" scripts/build-wasm.sh mines
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 dir="${EMSDK_DIR:-$root/.cache/emsdk}"
@@ -40,9 +42,14 @@ done
 all_games() {
   sed -n 's/^puzzle(\([a-z]*\)$/\1/p' "$src/CMakeLists.txt" | grep -v '^nullgame$'
 }
-if [ $# -gt 0 ]; then games=("$@"); else mapfile -t games < <(all_games); fi
+if [ $# -gt 0 ]; then games=("$@"); else
+  games=()
+  while read -r g; do games+=("$g"); done < <(all_games)
+fi
 
 cflags=(-O2 -I"$src" -Wno-format -Wno-unused-command-line-argument)
+# shellcheck disable=SC2206
+[ -n "${EMCC_EXTRA:-}" ] && cflags+=($EMCC_EXTRA)
 common=(combi divvy draw-poly dsf findloop grid latin laydomino loopgen
         malloc matching midend misc penrose penrose-legacy random sort tdq
         tree234 version hat spectre nullfe)
