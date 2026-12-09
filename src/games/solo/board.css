@@ -1,0 +1,24 @@
+/* Solo */
+.solo .frame { fill: var(--card); stroke: color-mix(in srgb, var(--ink) 12%, transparent); stroke-width: 1.5; filter: drop-shadow(0 4px 3px rgb(var(--shadow) / 0.18)); }
+.solo .cell { fill: var(--card); transition: fill 0.2s; }
+.solo .cell.given { fill: color-mix(in srgb, var(--ink) 4%, var(--card)); }
+.solo .cell.diag { fill: color-mix(in srgb, var(--sky) 12%, var(--card)); }
+.solo .cell.related { fill: color-mix(in srgb, var(--teal) 7%, var(--card)); }
+.solo .cell.diag.related { fill: color-mix(in srgb, var(--teal) 7%, color-mix(in srgb, var(--sky) 12%, var(--card))); }
+.solo .thin line { stroke: color-mix(in srgb, var(--ink) 18%, var(--card)); stroke-width: 2; }
+.solo .thick line { stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+.solo .outline { fill: none; stroke: var(--ink); stroke-width: 6; }
+.solo .cages line { stroke: color-mix(in srgb, var(--plum) 75%, var(--card)); stroke-width: 2.5; stroke-dasharray: 7 6; stroke-linecap: round; }
+.solo .cage-sum rect { fill: var(--card); }
+.solo .cage-sum text { fill: var(--plum); font-family: var(--font-ui); font-weight: 700; }
+.solo .cage-sum.error text { fill: var(--coral); }
+.solo .digits text { text-anchor: middle; pointer-events: none; }
+.solo .digit { font-family: var(--font-display); }
+.solo .digit.clue { fill: var(--ink); font-weight: 700; }
+.solo .digit.user { fill: var(--teal); font-weight: 500; }
+.solo .digit.error { fill: var(--coral); }
+.solo .mark { fill: var(--ink-2); font-family: var(--font-ui); font-weight: 500; }
+.solo .selection .sel-fill { fill: color-mix(in srgb, var(--gold) 30%, var(--card)); stroke: var(--gold); stroke-width: 4; }
+.solo .selection.pencil .sel-fill { fill: color-mix(in srgb, var(--plum) 14%, var(--card)); stroke: var(--plum); stroke-dasharray: 10 6; }
+.solo.solved .digit { animation: win-pulse 0.9s ease-in-out 2; }
+.solo.solved .digit.user { fill: var(--moss); }
