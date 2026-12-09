@@ -1,0 +1,52 @@
+/* Undead */
+.undead .ud-tray { fill: color-mix(in srgb, var(--plum) 10%, var(--paper-2)); stroke: color-mix(in srgb, var(--ink) 8%, transparent); stroke-width: 1.5; }
+.undead .ud-cell .tile-bg { transition: fill 0.2s, stroke 0.2s; }
+.undead .ud-cell.mirror .tile-bg { fill: color-mix(in srgb, var(--sky) 10%, var(--card)); }
+.undead .ud-cell.mirror.err .ud-mirror .shine { stroke: var(--coral); }
+.undead .ud-cell.fixed .tile-bg { fill: color-mix(in srgb, var(--ink) 7%, var(--card)); }
+.undead .ud-cell.sel .tile-bg { fill: color-mix(in srgb, var(--gold) 30%, var(--card)); stroke: var(--gold); stroke-width: 4; }
+.undead .ud-cell.sel.pencil .tile-bg { fill: color-mix(in srgb, var(--sky) 22%, var(--card)); stroke: var(--sky); stroke-dasharray: 10 6; }
+.undead .ud-cell.err:not(.mirror) .tile-bg { stroke: var(--coral); stroke-width: 4; }
+@media (hover: hover) { .undead .ud-cell:not(.mirror):not(.fixed):hover .tile-bg { stroke: color-mix(in srgb, var(--gold) 60%, transparent); stroke-width: 3; } }
+
+.undead .ud-mirror .glass { stroke: var(--ink); stroke-width: 9; stroke-linecap: round; }
+.undead .ud-mirror .shine { stroke: color-mix(in srgb, var(--sky) 70%, var(--card)); stroke-width: 3.5; stroke-linecap: round; }
+
+.undead .ud-clue circle { fill: transparent; transition: fill 0.2s; }
+.undead .ud-clue text { font-family: var(--font-display); font-weight: 700; font-size: 44px; fill: var(--ink); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.undead .ud-clue.done text { fill: var(--ink-3); opacity: 0.6; }
+.undead .ud-clue.done circle { fill: color-mix(in srgb, var(--ink) 6%, transparent); }
+.undead .ud-clue.err text { fill: var(--coral); opacity: 1; }
+.undead .ud-clue.err circle { fill: color-mix(in srgb, var(--coral) 14%, transparent); }
+
+.undead .ud-count-bg { fill: var(--card); stroke: color-mix(in srgb, var(--ink) 10%, transparent); stroke-width: 1.5; filter: drop-shadow(0 3px 2px rgb(var(--shadow) / 0.15)); }
+.undead .ud-count text { font-family: var(--font-display); font-weight: 700; dominant-baseline: central; }
+.undead .ud-placed { font-size: 40px; fill: var(--ink); }
+.undead .ud-of { font-size: 26px; fill: var(--ink-3); }
+.undead .ud-count.full .ud-placed { fill: var(--moss); }
+.undead .ud-count.err .ud-placed { fill: var(--coral); }
+.undead .ud-count.err .ud-count-bg { stroke: var(--coral); stroke-width: 3; }
+
+.undead .ud-monster { --ud-dark: color-mix(in srgb, var(--plum) 25%, black); }
+.undead .ud-monster .eye { fill: var(--ud-dark); }
+.undead .ghost .body { fill: color-mix(in srgb, var(--sky) 14%, white); stroke: color-mix(in srgb, var(--sky) 60%, black); stroke-width: 3.5; stroke-linejoin: round; }
+.undead .ghost .eye { fill: color-mix(in srgb, var(--sky) 35%, black); }
+.undead .vampire .cape { fill: color-mix(in srgb, var(--plum) 75%, black); }
+.undead .vampire .face { fill: color-mix(in srgb, var(--rose) 16%, white); stroke: color-mix(in srgb, var(--plum) 55%, black); stroke-width: 3; }
+.undead .vampire .hair { fill: color-mix(in srgb, var(--plum) 45%, black); }
+.undead .vampire .eye { fill: var(--coral); }
+.undead .vampire .mouth { fill: none; stroke: var(--ud-dark); stroke-width: 2.5; stroke-linecap: round; }
+.undead .vampire .fang { fill: white; stroke: var(--ud-dark); stroke-width: 1.5; stroke-linejoin: round; }
+.undead .zombie .face { fill: color-mix(in srgb, var(--moss) 60%, white); stroke: color-mix(in srgb, var(--moss) 45%, black); stroke-width: 3; stroke-linejoin: round; }
+.undead .zombie .eye { fill: color-mix(in srgb, var(--moss) 25%, black); }
+.undead .zombie .scar, .undead .zombie .mouth, .undead .zombie .eye-x { fill: none; stroke: color-mix(in srgb, var(--moss) 25%, black); stroke-width: 3; stroke-linecap: round; }
+.undead .ud-monster.mini .body, .undead .ud-monster.mini .face { stroke-width: 5; }
+.undead .ud-cell.err .ud-monster:not(.mini) { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--coral) 80%, transparent)); }
+.undead .ud-cell .ud-monster:not(.mini) { animation: ud-pop 0.22s var(--ease); transform-box: fill-box; }
+.undead:not(.anim) .ud-cell .ud-monster { animation: none; }
+@keyframes ud-pop { from { opacity: 0; } }
+
+.undead.solved.anim .ud-monster { animation: win-pulse 0.9s ease-in-out 2; }
+.undead.solved .ud-tray { fill: color-mix(in srgb, var(--moss) 14%, var(--paper-2)); transition: fill 0.6s; }
+
+.undead-wrap .pad-key:not(.pad-clear):not(.pad-pencil) { font-family: var(--font-ui); font-size: 15px; }
