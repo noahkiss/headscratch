@@ -1,0 +1,26 @@
+/* Map */
+.map .mc0, .mp-palette .mc0 { --mc: var(--coral); }
+.map .mc1, .mp-palette .mc1 { --mc: var(--gold); }
+.map .mc2, .mp-palette .mc2 { --mc: var(--moss); }
+.map .mc3, .mp-palette .mc3 { --mc: var(--sky); }
+
+
+.map .mp-fill path { stroke: none; transition: fill 0.2s; }
+.map .mp-fill .blank { fill: var(--card); }
+.map .mp-fill [class^="mc"] { fill: color-mix(in srgb, var(--mc) 72%, var(--card)); }
+.map .mp-borders { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.map .mp-frame { fill: none; stroke: var(--ink); stroke-width: 8; }
+.map .mp-pin { fill: color-mix(in srgb, var(--ink) 75%, transparent); stroke: var(--card); stroke-width: 4; }
+.map .mp-pencil { fill: var(--mc); stroke: color-mix(in srgb, var(--ink) 50%, var(--mc)); stroke-width: 3; }
+.map .mp-num { font: 700 34px var(--font-ui); fill: var(--ink); text-anchor: middle; paint-order: stroke; stroke: var(--card); stroke-width: 6; pointer-events: none; }
+.map .mp-errors circle { fill: var(--card); stroke: var(--ink); stroke-width: 5; }
+.map .mp-errors path { stroke: var(--coral); stroke-width: 7; stroke-linecap: round; }
+.map .mp-blob { pointer-events: none; }
+.map .mp-blob > circle:first-child { stroke: var(--ink); stroke-width: 4; filter: drop-shadow(0 4px 4px rgb(var(--shadow) / 0.3)); }
+.map .mp-blob .blank { fill: var(--card); }
+.map .mp-blob [class^="mc"]:first-child { fill: var(--mc); }
+.map .mp-cursor-dot { fill: var(--accent); pointer-events: none; }
+.map.solved .mp-fill { animation: win-pulse 0.9s ease-in-out 2; }
+
+.mp-palette .pad-key.on { background: var(--accent); color: var(--card); border-color: transparent; }
+.mp-swatch span { display: block; width: 24px; height: 24px; border-radius: 50%; background: var(--mc); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ink) 30%, transparent); }

@@ -1,0 +1,26 @@
+/* Magnets */
+.magnets .mg-tray { fill: var(--paper-2); stroke: color-mix(in srgb, var(--ink) 12%, transparent); stroke-width: 2; }
+.magnets .mg-blank { fill: color-mix(in srgb, var(--ink) 75%, var(--paper-2)); }
+.magnets .mg-domino { fill: var(--card); stroke: color-mix(in srgb, var(--ink) 30%, var(--card)); stroke-width: 3; filter: drop-shadow(0 3px 2px rgb(var(--shadow) / 0.2)); transition: fill 0.2s; }
+.magnets .mg-domino.neutral { fill: color-mix(in srgb, var(--ink) 10%, var(--paper-2)); stroke: color-mix(in srgb, var(--ink) 18%, var(--card)); filter: none; }
+.magnets .mg-domino.magnet { stroke: color-mix(in srgb, var(--ink) 55%, var(--card)); }
+.magnets .mg-half rect { transition: fill 0.2s; }
+.magnets .mg-half.pos rect { fill: var(--coral); }
+.magnets .mg-half.neg rect { fill: var(--sky); }
+.magnets .mg-sym { stroke: var(--card); stroke-width: 10; stroke-linecap: round; }
+.magnets .mg-half.err rect { stroke: var(--ink); stroke-width: 6; stroke-dasharray: 10 7; }
+.magnets .mg-half.err .mg-sym { stroke: var(--ink); }
+.magnets .mg-neutral { stroke: color-mix(in srgb, var(--ink) 45%, var(--card)); stroke-width: 7; stroke-linecap: round; }
+.magnets .mg-q { font: 700 40px var(--font-display); fill: color-mix(in srgb, var(--ink) 45%, var(--card)); text-anchor: middle; pointer-events: none; }
+.magnets .mg-corner { stroke-width: 10; stroke-linecap: round; }
+.magnets .mg-corner.pos { stroke: var(--coral); }
+.magnets .mg-corner.neg { stroke: var(--sky); }
+.magnets .mg-clue rect { fill: transparent; stroke-width: 4; transition: fill 0.2s; }
+.magnets .mg-clue.pos rect { stroke: color-mix(in srgb, var(--coral) 50%, transparent); }
+.magnets .mg-clue.neg rect { stroke: color-mix(in srgb, var(--sky) 50%, transparent); }
+.magnets .mg-clue text { font-family: var(--font-display); font-size: 44px; font-weight: 650; text-anchor: middle; fill: var(--ink); pointer-events: none; }
+.magnets .mg-clue.err rect { fill: color-mix(in srgb, var(--coral) 22%, transparent); stroke: var(--coral); }
+.magnets .mg-clue.err text { fill: var(--coral); }
+.magnets .mg-clue.done rect { stroke: transparent; }
+.magnets .mg-clue.done text { fill: color-mix(in srgb, var(--ink) 30%, var(--card)); }
+.magnets.solved .mg-half { animation: win-pulse 0.9s ease-in-out 2; }

@@ -1,0 +1,33 @@
+/* Rectangles */
+.rect .hue0 { --hue: var(--teal); }
+.rect .hue1 { --hue: var(--gold); }
+.rect .hue2 { --hue: var(--sky); }
+.rect .hue3 { --hue: var(--rose); }
+.rect .hue4 { --hue: var(--moss); }
+.rect .hue5 { --hue: var(--coral); }
+
+.rect .rc-done rect {
+  fill: color-mix(in srgb, var(--hue) 26%, var(--card));
+  stroke: color-mix(in srgb, var(--hue) 45%, var(--card));
+  stroke-width: 2;
+  filter: drop-shadow(0 2px 1.5px rgb(var(--shadow) / 0.15));
+  animation: rc-pop 0.25s var(--ease);
+  transform-box: fill-box; transform-origin: center;
+}
+@keyframes rc-pop { from { transform: scale(0.92); opacity: 0.4; } }
+.rect .rc-grid line { stroke: color-mix(in srgb, var(--ink) 24%, transparent); stroke-width: 2.5; stroke-dasharray: 2 9; stroke-linecap: round; }
+.rect .rc-lines line { stroke: var(--ink); stroke-width: 9; stroke-linecap: round; }
+.rect .rc-frame { fill: none; stroke: var(--ink); stroke-width: 9; }
+.rect .rc-num { font-family: var(--font-display); font-size: 50px; font-weight: 650; text-anchor: middle; fill: var(--ink); pointer-events: none; }
+.rect .rc-num.done { fill: color-mix(in srgb, var(--ink) 80%, var(--card)); }
+
+.rect .rc-preview { pointer-events: none; }
+.rect .rc-preview > rect { fill: color-mix(in srgb, var(--accent) 12%, transparent); stroke: var(--accent); stroke-width: 8; stroke-dasharray: 18 10; stroke-linecap: round; }
+.rect .rc-preview.erasing > rect { fill: color-mix(in srgb, var(--coral) 12%, transparent); stroke: var(--coral); }
+.rect .rc-size rect { fill: var(--ink); }
+.rect .rc-size text { fill: var(--card); font: 700 28px var(--font-ui); text-anchor: middle; }
+.rect.solved .rc-done rect { animation: win-pulse 0.9s ease-in-out 2; }
+
+.rc-modes .pad-key.on { background: var(--accent); color: var(--card); border-color: transparent; }
+.rc-modes .pad-key { font-size: 15px; }
+.rect.still .rc-done rect { animation: none; }
