@@ -181,7 +181,11 @@ export function BoardFrame(p: BoardFrameProps) {
       tabIndex={0}
       role="application"
       aria-label={p.label}
-      onKeyDown={(e) => p.onKeyDown?.(e as unknown as KeyboardEvent)}
+      onKeyDown={(e) => {
+        // Cmd, Ctrl and Alt shortcuts belong to the page and the browser.
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        p.onKeyDown?.(e as unknown as KeyboardEvent);
+      }}
       {...p.handlers}
     >
       {p.children}

@@ -1,0 +1,18 @@
+/* Cube */
+.cube .cb-sq {
+  fill: var(--card);
+  stroke: color-mix(in srgb, var(--ink) 30%, var(--card)); stroke-width: 2.5; stroke-linejoin: round;
+  transition: fill 0.3s;
+}
+.cube .cb-sq.blue { fill: color-mix(in srgb, var(--sky) 70%, var(--card)); }
+.cube .cb-shadow { fill: rgb(var(--shadow) / 0.12); stroke: none; }
+.cube .cb-solid { filter: drop-shadow(0 6px 5px rgb(var(--shadow) / 0.28)); }
+.cube .cb-face {
+  fill: color-mix(in srgb, var(--ink) 16%, var(--card));
+  stroke: color-mix(in srgb, var(--ink) 75%, var(--card)); stroke-width: 3; stroke-linejoin: round;
+}
+.cube .cb-face.blue { fill: var(--sky); }
+.cube .cb-shade { fill: rgb(var(--shadow)); pointer-events: none; }
+.cube .cb-gloss { fill: white; pointer-events: none; }
+.cube.solved .cb-solid { animation: win-pulse 0.9s ease-in-out 2; }
+.cube.solved .cb-sq.blue { fill: var(--sky); }

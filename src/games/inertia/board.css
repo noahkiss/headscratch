@@ -1,0 +1,36 @@
+/* Inertia */
+.inertia .in-tray { fill: color-mix(in srgb, var(--ink) 8%, var(--paper-2)); }
+.inertia .in-floor { fill: var(--card); stroke: color-mix(in srgb, var(--ink) 7%, transparent); stroke-width: 1.5; }
+.inertia .in-wall {
+  fill: color-mix(in srgb, var(--ink) 45%, var(--paper-2));
+  stroke: color-mix(in srgb, var(--ink) 60%, var(--paper-2)); stroke-width: 2;
+  filter: drop-shadow(0 4px 2px rgb(var(--shadow) / 0.25));
+}
+.inertia .in-stop circle { fill: none; stroke: var(--teal); stroke-width: 6; stroke-dasharray: 34 25.7; stroke-dashoffset: 17; stroke-linecap: round; }
+.inertia .in-stop .in-stop-core { fill: color-mix(in srgb, var(--teal) 35%, var(--card)); stroke: none; }
+.inertia .in-gem-body { fill: var(--sky); stroke: color-mix(in srgb, var(--sky) 55%, var(--ink)); stroke-width: 3; stroke-linejoin: round; }
+.inertia .in-gem-facet { fill: color-mix(in srgb, white 30%, var(--sky)); fill-opacity: 0.55; stroke: color-mix(in srgb, white 45%, var(--sky)); stroke-width: 1.5; stroke-linejoin: round; }
+.inertia .in-gem { filter: drop-shadow(0 2px 2px rgb(var(--shadow) / 0.22)); }
+.inertia .in-mine path { stroke: color-mix(in srgb, var(--coral) 45%, rgb(var(--shadow))); stroke-width: 7; stroke-linecap: round; }
+.inertia .in-mine circle { fill: color-mix(in srgb, var(--coral) 45%, rgb(var(--shadow))); }
+.inertia .in-mine .in-mine-shine { fill: color-mix(in srgb, var(--coral) 70%, white); }
+.inertia .in-ball-body { fill: var(--moss); stroke: color-mix(in srgb, var(--moss) 55%, var(--ink)); stroke-width: 4; filter: drop-shadow(0 4px 3px rgb(var(--shadow) / 0.3)); }
+.inertia .in-ball-shine { fill: color-mix(in srgb, white 70%, var(--moss)); opacity: 0.85; }
+.inertia .in-hint { fill: var(--gold); stroke: color-mix(in srgb, var(--gold) 45%, var(--ink)); stroke-width: 3; stroke-linejoin: round; }
+.inertia .in-burst { fill: var(--coral); stroke: color-mix(in srgb, var(--coral) 50%, var(--ink)); stroke-width: 3; stroke-linejoin: round; }
+.inertia .in-burst.pop { animation: in-pop 0.3s var(--ease) both; }
+
+.inertia .in-ball.rolling { animation: in-roll var(--dur) cubic-bezier(0.35, 0.1, 0.4, 1) both; }
+.inertia .in-ball.rolling.gone { animation: in-roll var(--dur) cubic-bezier(0.35, 0.1, 0.4, 1) both, in-vanish 0.12s var(--dur) forwards; }
+.inertia .in-gem.taken { animation: in-take 0.28s ease-out both; }
+.inertia .in-gem.back { animation: in-back 0.25s var(--ease) both; }
+.inertia .in-mine.boom { animation: in-vanish 0.15s both; }
+@keyframes in-roll { from { transform: translate(var(--dx), var(--dy)); } }
+@keyframes in-vanish { to { opacity: 0; } }
+@keyframes in-take { to { opacity: 0; transform: scale(1.7); } }
+@keyframes in-back { from { opacity: 0; transform: scale(0.3); } }
+@keyframes in-pop { from { opacity: 0; transform: scale(0.2); } }
+
+.inertia.dead .in-floor { fill: color-mix(in srgb, var(--coral) 6%, var(--card)); transition: fill 0.4s; }
+.inertia.solved .in-floor { animation: win-pulse 0.9s ease-in-out 2; }
+.inertia.solved .in-ball-body { animation: win-pulse 0.9s ease-in-out 2; }
