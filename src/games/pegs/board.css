@@ -1,0 +1,24 @@
+/* Pegs */
+.pegs .pg-board rect { fill: color-mix(in srgb, var(--gold) 22%, var(--card)); }
+.pegs .pg-board { filter: drop-shadow(0 4px 3px rgb(var(--shadow) / 0.25)); }
+.pegs .pg-hole { fill: color-mix(in srgb, var(--ink) 30%, var(--paper-2)); stroke: color-mix(in srgb, var(--ink) 18%, transparent); stroke-width: 3; transition: fill 0.2s; }
+.pegs .pg-hole.target { fill: color-mix(in srgb, var(--teal) 45%, var(--paper-2)); }
+.pegs .pg-target { fill: none; stroke: var(--teal); stroke-width: 5; stroke-dasharray: 12 7; animation: march 1.2s linear infinite; pointer-events: none; }
+
+.pegs .pg-body { fill: var(--plum); stroke: color-mix(in srgb, var(--ink) 35%, var(--plum)); stroke-width: 3; filter: drop-shadow(0 4px 2px rgb(var(--shadow) / 0.3)); transition: fill 0.2s; }
+.pegs .pg-shine { fill: white; opacity: 0.35; pointer-events: none; }
+.pegs .pg-peg { transform-box: fill-box; transform-origin: center; }
+@media (hover: hover) { .pegs .pg-peg.movable:hover .pg-body { fill: color-mix(in srgb, white 15%, var(--plum)); } }
+.pegs.picking .pg-peg:not(.picked) .pg-body { fill: color-mix(in srgb, var(--plum) 70%, var(--paper-2)); }
+.pegs .pg-peg.picked .pg-body { fill: var(--rose); stroke: var(--ink); stroke-width: 4; }
+.pegs .pg-peg.picked { animation: pg-lift 0.18s var(--ease) forwards; }
+@keyframes pg-lift { to { transform: translateY(-5px) scale(1.08); } }
+.pegs .pg-peg.dragging { pointer-events: none; opacity: 0.9; }
+.pegs .pg-peg.slid { animation: pg-slide 0.26s var(--ease) backwards; }
+@keyframes pg-slide { from { transform: translate(var(--dx), var(--dy)); } }
+.pegs .pg-peg.gone { animation: pg-gone 0.3s ease-in forwards; pointer-events: none; }
+@keyframes pg-gone { to { transform: scale(0.3); opacity: 0; } }
+.pegs.stuck .pg-body { fill: color-mix(in srgb, var(--plum) 55%, var(--paper-2)); }
+
+.pegs.solved .pg-body { fill: var(--gold); animation: win-pulse 0.9s ease-in-out 2; }
+.pegs.still * { animation: none !important; }
