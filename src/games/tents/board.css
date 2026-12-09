@@ -1,0 +1,27 @@
+/* Tents */
+.tents .tn-frame { fill: color-mix(in srgb, var(--ink) 6%, var(--paper-2)); }
+.tents .tile-bg { transition: fill 0.2s; }
+.tents .grass .tile-bg { fill: color-mix(in srgb, var(--moss) 22%, var(--card)); stroke: color-mix(in srgb, var(--moss) 35%, transparent); }
+.tents .tree .tile-bg { fill: color-mix(in srgb, var(--moss) 10%, var(--card)); }
+.tents .ghost .tile-bg { fill: color-mix(in srgb, var(--moss) 14%, var(--card)); }
+.tents .ghost .grass-icon { opacity: 0.5; }
+.tents .grass-icon { fill: none; stroke: var(--moss); stroke-width: 6; stroke-linecap: round; }
+.tents .trunk { fill: color-mix(in srgb, var(--gold) 45%, var(--ink)); }
+.tents .leaf { fill: var(--moss); }
+.tents .leaf-shine { fill: color-mix(in srgb, white 35%, var(--moss)); }
+.tents .bad .leaf { fill: var(--coral); }
+.tents .bad .trunk { fill: color-mix(in srgb, var(--coral) 55%, var(--ink)); }
+.tents .canvas { fill: var(--gold); stroke: color-mix(in srgb, var(--ink) 55%, var(--gold)); stroke-width: 4; stroke-linejoin: round; }
+.tents .door { fill: color-mix(in srgb, var(--ink) 60%, var(--gold)); }
+.tents .pole { stroke: color-mix(in srgb, var(--ink) 55%, var(--gold)); stroke-width: 5; stroke-linecap: round; }
+.tents .bad .canvas { fill: var(--coral); stroke: color-mix(in srgb, var(--ink) 55%, var(--coral)); }
+.tents .bad .door { fill: color-mix(in srgb, var(--ink) 60%, var(--coral)); }
+.tents .adj-err { fill: var(--coral); stroke: var(--card); stroke-width: 4; pointer-events: none; }
+.tents .clue {
+  font-family: var(--font-display); font-weight: 700; font-size: 50px;
+  text-anchor: middle; fill: var(--ink-2); pointer-events: none; transition: fill 0.2s;
+}
+.tents .clue.bad { fill: var(--coral); }
+.tents .pop { animation: tn-pop 0.22s var(--ease); transform-box: fill-box; transform-origin: center bottom; }
+@keyframes tn-pop { from { transform: scale(0.5); opacity: 0.3; } }
+.tents.solved .tent-icon, .tents.solved .tree-icon { animation: win-pulse 0.9s ease-in-out 2; }

@@ -1,0 +1,19 @@
+/* Unruly */
+.unruly { --dark: color-mix(in srgb, var(--ink) 86%, var(--paper)); --light: var(--card); }
+:root[data-theme="dark"] .unruly { --dark: color-mix(in srgb, var(--paper) 50%, rgb(var(--shadow))); --light: color-mix(in srgb, var(--ink) 85%, var(--card)); }
+.unruly .ur-frame { fill: color-mix(in srgb, var(--ink) 6%, var(--paper-2)); }
+.unruly .ur-bg { stroke-width: 1.5; filter: drop-shadow(0 3px 2px rgb(var(--shadow) / 0.16)); transition: fill 0.15s; }
+.unruly .empty .ur-bg { fill: color-mix(in srgb, var(--ink) 10%, var(--card)); stroke: color-mix(in srgb, var(--ink) 8%, transparent); }
+.unruly .zero .ur-bg { fill: var(--light); stroke: color-mix(in srgb, var(--ink) 18%, transparent); }
+.unruly .one .ur-bg { fill: var(--dark); stroke: color-mix(in srgb, var(--ink) 30%, transparent); filter: drop-shadow(0 3px 2px rgb(var(--shadow) / 0.28)); }
+.unruly .inset { fill: none; stroke-width: 5; }
+.unruly .one .inset { stroke: color-mix(in srgb, var(--light) 30%, var(--dark)); }
+.unruly .zero .inset { stroke: color-mix(in srgb, var(--dark) 22%, var(--light)); }
+.unruly .run { stroke: var(--coral); stroke-width: 16; stroke-linecap: round; opacity: 0.85; pointer-events: none; }
+.unruly .match { stroke: var(--coral); stroke-width: 7; stroke-dasharray: 12 10; pointer-events: none; }
+.unruly .count circle { fill: var(--coral); stroke: var(--card); stroke-width: 3; }
+.unruly .count text { font-family: var(--font-display); font-weight: 800; font-size: 24px; text-anchor: middle; fill: var(--card); }
+.unruly .count { pointer-events: none; }
+.unruly .pop { animation: ur-pop 0.18s var(--ease); transform-box: fill-box; transform-origin: center; }
+@keyframes ur-pop { from { transform: scale(0.82); } }
+.unruly.solved .ur-bg { animation: win-pulse 0.9s ease-in-out 2; }

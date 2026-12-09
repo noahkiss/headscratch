@@ -1,0 +1,21 @@
+/* Range */
+.range { --wall: color-mix(in srgb, var(--ink) 86%, var(--paper)); }
+:root[data-theme="dark"] .range { --wall: color-mix(in srgb, var(--paper) 55%, rgb(var(--shadow))); }
+.range .rg-frame { fill: color-mix(in srgb, var(--ink) 6%, var(--paper-2)); }
+.range .rg-bg { stroke-width: 1.5; filter: drop-shadow(0 3px 2px rgb(var(--shadow) / 0.16)); transition: fill 0.15s; }
+.range .empty .rg-bg { fill: color-mix(in srgb, var(--ink) 7%, var(--card)); stroke: color-mix(in srgb, var(--ink) 10%, transparent); }
+.range .dotted .rg-bg, .range .clue .rg-bg { fill: var(--card); stroke: color-mix(in srgb, var(--ink) 12%, transparent); }
+.range .clue .rg-bg { fill: color-mix(in srgb, var(--sky) 10%, var(--card)); stroke: color-mix(in srgb, var(--sky) 30%, transparent); }
+.range .black .rg-bg { fill: var(--wall); filter: drop-shadow(0 3px 2px rgb(var(--shadow) / 0.28)); }
+.range .dot { fill: var(--teal); }
+.range text {
+  font-family: var(--font-display); font-weight: 700; font-size: 54px;
+  text-anchor: middle; fill: var(--sky); pointer-events: none; transition: fill 0.15s;
+}
+.range text.wide { font-size: 44px; letter-spacing: -2px; }
+.range .bad text, .range .bad .dot { fill: var(--coral); }
+.range .bad .rg-bg { stroke: var(--coral); stroke-width: 5; }
+.range .black.bad .rg-bg { fill: color-mix(in srgb, var(--coral) 70%, var(--wall)); }
+.range .pop { animation: rg-pop 0.18s var(--ease); transform-box: fill-box; transform-origin: center; }
+@keyframes rg-pop { from { transform: scale(0.82); } }
+.range.solved .black .rg-bg, .range.solved .clue text { animation: win-pulse 0.9s ease-in-out 2; }

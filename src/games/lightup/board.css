@@ -1,0 +1,26 @@
+/* Light Up */
+.lightup { --wall: color-mix(in srgb, var(--ink) 86%, var(--paper)); --wall-text: var(--card); }
+:root[data-theme="dark"] .lightup { --wall: color-mix(in srgb, var(--paper) 55%, rgb(var(--shadow))); --wall-text: var(--ink); }
+.lightup .lu-frame { fill: color-mix(in srgb, var(--ink) 6%, var(--paper-2)); }
+.lightup .tile-bg { transition: fill 0.25s; }
+.lightup .lit .tile-bg { fill: color-mix(in srgb, var(--gold) 30%, var(--card)); stroke: color-mix(in srgb, var(--gold) 45%, transparent); }
+.lightup .wall-bg { fill: var(--wall); filter: drop-shadow(0 3px 2px rgb(var(--shadow) / 0.25)); }
+.lightup .lu-wall text {
+  font-family: var(--font-display); font-weight: 700; font-size: 56px;
+  text-anchor: middle; fill: var(--wall-text); pointer-events: none; transition: fill 0.2s, opacity 0.2s;
+}
+.lightup .lu-wall.met text { opacity: 0.55; }
+.lightup .lu-wall.wrong text { fill: var(--coral); opacity: 1; }
+.lightup .lu-wall.wrong .wall-bg { stroke: var(--coral); stroke-width: 5; }
+.lightup .bulb .halo { fill: color-mix(in srgb, var(--gold) 35%, transparent); }
+.lightup .bulb .glass { fill: var(--gold); stroke: color-mix(in srgb, var(--ink) 55%, var(--gold)); stroke-width: 4; }
+.lightup .bulb .base { fill: color-mix(in srgb, var(--ink) 55%, var(--card)); }
+.lightup .bulb .shine { fill: color-mix(in srgb, white 75%, var(--gold)); opacity: 0.85; }
+:root[data-theme="dark"] .lightup .lit .tile-bg { fill: color-mix(in srgb, var(--gold) 40%, var(--card)); }
+.lightup .bulb.clash .glass { fill: var(--coral); stroke: color-mix(in srgb, var(--ink) 55%, var(--coral)); }
+.lightup .bulb.clash .halo { fill: color-mix(in srgb, var(--coral) 35%, transparent); }
+.lightup .mark { fill: color-mix(in srgb, var(--ink) 45%, var(--card)); }
+.lightup .lit .mark { opacity: 0.5; }
+.lightup .pop { animation: lu-pop 0.22s var(--ease); transform-box: fill-box; transform-origin: center; }
+@keyframes lu-pop { from { transform: scale(0.4); opacity: 0.3; } }
+.lightup.solved .lit .tile-bg, .lightup.solved .bulb { animation: win-pulse 0.9s ease-in-out 2; }
