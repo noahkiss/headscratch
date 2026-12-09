@@ -1,0 +1,40 @@
+/* Signpost */
+.signpost { --sp-c: var(--ink-3); }
+.signpost .sp-tray { fill: var(--paper-2); stroke: color-mix(in srgb, var(--ink) 8%, transparent); stroke-width: 1.5; }
+.signpost .sp-cell .tile-bg { fill: var(--card); transition: fill 0.25s, opacity 0.2s; }
+.signpost .set0 { --sp-c: var(--teal); }
+.signpost .set1 { --sp-c: var(--sky); }
+.signpost .set2 { --sp-c: var(--coral); }
+.signpost .set3 { --sp-c: var(--gold); }
+.signpost .set4 { --sp-c: var(--plum); }
+.signpost .set5 { --sp-c: var(--moss); }
+.signpost .set6 { --sp-c: var(--rose); }
+.signpost .sp-cell[class*="set"]:not(.set0) .tile-bg { fill: color-mix(in srgb, var(--sp-c) 22%, var(--card)); }
+.signpost .sp-cell.set0 .tile-bg { fill: color-mix(in srgb, var(--teal) calc(4% + 24% * var(--t, 0)), var(--card)); }
+
+.signpost .arrow { fill: var(--ink); transition: fill 0.25s, opacity 0.25s; }
+.signpost .out .arrow { fill: color-mix(in srgb, var(--sp-c) 45%, var(--card)); }
+.signpost .star { fill: var(--gold); stroke: color-mix(in srgb, var(--ink) 55%, var(--gold)); stroke-width: 2.5; stroke-linejoin: round; }
+
+.signpost .num { font-family: var(--font-display); font-weight: 600; fill: var(--ink-2); dominant-baseline: auto; pointer-events: none; }
+.signpost .fixed .num { font-weight: 800; fill: var(--ink); }
+.signpost .error .num { fill: var(--coral); }
+.signpost .needs { fill: color-mix(in srgb, var(--ink) 55%, var(--card)); }
+
+.signpost .sp-links { pointer-events: none; }
+.signpost .sp-link line { stroke: color-mix(in srgb, var(--sp-c) 45%, transparent); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 100; }
+.signpost .sp-link.fresh line { animation: sp-draw 0.3s var(--ease); }
+@keyframes sp-draw { from { stroke-dashoffset: 100; } }
+
+.signpost .sp-error { fill: none; stroke: var(--coral); stroke-width: 4; stroke-dasharray: 9 6; pointer-events: none; }
+
+.signpost .dim .tile-bg, .signpost .dim .arrow, .signpost .dim .num { opacity: 0.4; }
+.signpost .picked .tile-bg { stroke: var(--gold); stroke-width: 6; }
+.signpost .target .tile-bg { stroke: color-mix(in srgb, var(--teal) 70%, transparent); stroke-width: 3; }
+.signpost .hover .tile-bg { stroke: var(--teal); stroke-width: 6; fill: color-mix(in srgb, var(--teal) 16%, var(--card)); }
+.signpost .sp-ghost { stroke: var(--gold); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 2 12; pointer-events: none; }
+.signpost .sp-ghost.ok { stroke: var(--teal); stroke-dasharray: none; }
+
+.signpost.solved.anim .arrow { animation: sp-spin 0.8s var(--ease); transform-box: fill-box; transform-origin: center; }
+.signpost.solved.anim .tile-bg { animation: win-pulse 0.9s ease-in-out 2; }
+@keyframes sp-spin { from { transform: rotate(-360deg); } }
