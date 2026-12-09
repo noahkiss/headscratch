@@ -1,0 +1,33 @@
+/* Twiddle */
+.twiddle .tw-tray {
+  fill: color-mix(in srgb, var(--ink) 7%, var(--paper-2));
+  stroke: color-mix(in srgb, var(--ink) 14%, transparent); stroke-width: 2;
+}
+.twiddle .tw-well { fill: color-mix(in srgb, var(--ink) 12%, var(--paper-2)); animation: tw-fade var(--spin-dur) ease-in forwards; }
+.twiddle .tw-box { fill: none; }
+.twiddle .tw-tile .tile-bg { fill: color-mix(in srgb, var(--hue) 9%, var(--card)); stroke: color-mix(in srgb, var(--hue) 30%, transparent); stroke-width: 2; }
+.twiddle .tw-band { fill: color-mix(in srgb, var(--hue) 40%, var(--card)); transition: fill 0.25s; }
+.twiddle .tw-tile.home .tw-band { fill: var(--hue); }
+.twiddle .tw-notch { fill: color-mix(in srgb, var(--hue) 55%, var(--card)); stroke: color-mix(in srgb, var(--hue) 70%, var(--ink)); stroke-width: 2; stroke-linejoin: round; }
+.twiddle .tw-tile.home .tw-notch { fill: var(--hue); }
+.twiddle .tw-tile text {
+  font-family: var(--font-display); font-size: 42px; font-weight: 600;
+  text-anchor: middle; fill: color-mix(in srgb, var(--hue) 45%, var(--ink));
+}
+.twiddle .tw-pivot {
+  fill: var(--card); stroke: color-mix(in srgb, var(--ink) 30%, var(--card)); stroke-width: 3;
+  pointer-events: none; filter: drop-shadow(0 1px 1px rgb(var(--shadow) / 0.2));
+}
+.twiddle .tw-spin-ccw { animation: tw-spin-ccw var(--spin-dur) var(--ease); }
+.twiddle .tw-spin-cw { animation: tw-spin-cw var(--spin-dur) var(--ease); }
+/* Counter-turn the numbers so they stay upright on the way round. */
+.twiddle .tw-upright { transform-box: fill-box; transform-origin: center; }
+.twiddle .tw-spin-ccw .tw-upright { animation: tw-spin-cw var(--spin-dur) var(--ease); }
+.twiddle .tw-spin-cw .tw-upright { animation: tw-spin-ccw var(--spin-dur) var(--ease); }
+@keyframes tw-fade { to { opacity: 0; } }
+@keyframes tw-spin-ccw { from { transform: rotate(90deg); } }
+@keyframes tw-spin-cw { from { transform: rotate(-90deg); } }
+.twiddle.solved .tw-tile { animation: win-pulse 0.9s ease-in-out 2; }
+.twiddle.solved .tw-band, .twiddle.solved .tw-notch { fill: var(--hue); }
+.twiddle.solved .tw-pivot { opacity: 0; transition: opacity 0.4s; }
+.twiddle .tw-tile text.small { font-size: 34px; }
