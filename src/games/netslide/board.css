@@ -1,0 +1,25 @@
+/* Netslide */
+.netslide .ns-tray { fill: color-mix(in srgb, var(--ink) 10%, var(--paper-2)); }
+.netslide .ns-moves { font-family: var(--font-display); font-weight: 600; font-size: 30px; fill: var(--ink-2); text-anchor: middle; }
+.netslide .tile-bg { transition: fill 0.25s; }
+.netslide .source-tile .tile-bg { fill: color-mix(in srgb, var(--gold) 14%, var(--card)); }
+.netslide .pipe { stroke: color-mix(in srgb, var(--ink) 38%, var(--card)); stroke-width: 20; stroke-linecap: round; transition: stroke 0.25s; }
+.netslide .pipe-core { stroke: transparent; stroke-width: 7; stroke-linecap: round; transition: stroke 0.25s; }
+.netslide .active .pipe { stroke: var(--teal); }
+.netslide .active .pipe-core { stroke: color-mix(in srgb, white 55%, var(--teal-2)); }
+.netslide .terminal { fill: var(--card); stroke: color-mix(in srgb, var(--ink) 38%, var(--card)); stroke-width: 7; transition: fill 0.25s, stroke 0.25s; }
+.netslide .active .terminal { fill: var(--gold); stroke: var(--teal); }
+.netslide .source { fill: var(--gold); stroke: color-mix(in srgb, var(--ink) 60%, var(--gold)); stroke-width: 4; filter: drop-shadow(0 0 8px color-mix(in srgb, var(--gold) 70%, transparent)); }
+.netslide .barrier { stroke: var(--coral); stroke-width: 9; stroke-linecap: round; pointer-events: none; }
+.netslide .ns-tile.slide { animation: ns-slide 0.2s var(--ease); }
+@keyframes ns-slide { from { translate: var(--from); } }
+
+.netslide .ns-arrow circle { fill: var(--card); stroke: color-mix(in srgb, var(--ink) 12%, transparent); stroke-width: 1.5; filter: drop-shadow(0 2px 2px rgb(var(--shadow) / 0.15)); transition: fill 0.15s; }
+.netslide .ns-arrow path { fill: none; stroke: var(--ink-2); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.netslide .ns-arrow.cur circle { fill: color-mix(in srgb, var(--accent) 20%, var(--card)); }
+.netslide .ns-arrow.cur path { stroke: var(--accent); }
+@media (hover: hover) { .netslide .ns-arrow:hover circle { fill: color-mix(in srgb, var(--teal) 16%, var(--card)); } }
+
+.netslide.solved .pipe, .netslide.solved .terminal { animation: win-pulse 0.9s ease-in-out 2; }
+.netslide.solved .ns-arrow { opacity: 0.35; transition: opacity 0.5s; }
+.netslide.solved .ns-moves { fill: var(--moss); }

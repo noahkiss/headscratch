@@ -13,7 +13,7 @@ const ids = readdirSync(new URL("../src/games", import.meta.url), { withFileType
 /** Games where solving from the start state is refused by upstream. */
 const SOLVE_NEEDS_A_MOVE: Record<string, string> = { mines: "O" };
 /** Games whose solved status after Solve is not +1 (upstream counts a reveal as a loss, etc.). */
-const SOLVE_STATUS: Record<string, number> = { blackbox: -1, guess: -1, flood: 0, flip: 0 };
+const SOLVE_STATUS: Record<string, number> = { blackbox: -1, guess: -1, flood: 0, flip: 0, undead: 0 };
 
 describe.each(ids)("%s", async (id) => {
   const core = await nodeCore(id);
