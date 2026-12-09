@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Headscratch app icon master. Full-bleed: platforms crop the corners. -->
+  <rect width="512" height="512" fill="#f3ede2"/>
+  <g stroke="#e0d6c5" stroke-width="5">
+    <path d="M128 0V512M256 0V512M384 0V512M0 128H512M0 256H512M0 384H512"/>
+  </g>
+  <g id="mark" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M170 196 A 86 86 0 1 1 300 270 Q 256 292 256 314" stroke="#1d6d68" stroke-width="66"/>
+    <path d="M170 196 A 86 86 0 1 1 300 270 Q 256 292 256 314" stroke="#23807a" stroke-width="56"/>
+    <path d="M170 196 A 86 86 0 1 1 300 270 Q 256 292 256 314" stroke="#bfe9e3" stroke-width="16"/>
+    <rect x="222" y="390" width="68" height="68" rx="10" transform="rotate(45 256 424)" fill="#d49a2c" stroke="#8a6416" stroke-width="9"/>
+  </g>
+</svg>

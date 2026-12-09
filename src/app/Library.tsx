@@ -6,7 +6,6 @@ import { allRecords, type GameRecord } from "../store/progress";
 import { Icon } from "./Sheet";
 
 const ORDER: Category[] = ["Logic grids", "Lines & loops", "Numbers", "Regions", "Deduction", "Sliding & moving"];
-const thumbs = import.meta.glob<string>("../../build/thumbs/*.svg", { query: "?url", import: "default", eager: true });
 
 export function Library() {
   const [records, setRecords] = useState<Map<string, GameRecord>>(new Map());
@@ -23,9 +22,10 @@ export function Library() {
   return (
     <div class="library">
       <header class="hero">
+        <img class="hero-art" src="/art/hero.webp" srcset="/art/hero-800.webp 800w, /art/hero.webp 1600w" sizes="(max-width: 700px) 800px, 1600px" alt="" />
         <div class="hero-text">
           <h1 class="wordmark">Headscratch</h1>
-          <p class="lede">{games.length} classic logic puzzles. Every one generated fresh, every one solvable.</p>
+          <p class="lede">Classic logic puzzles, new every time. Each one can be solved by reasoning alone.</p>
         </div>
         <nav class="hero-nav">
           <a class="icon-btn" href="/settings" aria-label="Settings"><Icon name="settings" /></a>
@@ -44,11 +44,13 @@ export function Library() {
             <ul class="cards">
               {list.map((g) => {
                 const r = records.get(g.id);
-                const thumb = thumbs[`../../build/thumbs/${g.id}.svg`];
                 return (
                   <li key={g.id}>
                     <a class="card" href={`/play/${g.id}`}>
-                      <div class="card-art">{thumb ? <img src={thumb} alt="" loading="lazy" /> : <span class="card-initial">{g.name[0]}</span>}</div>
+                      <div class="card-art">
+                        <img class="thumb-light" src={`/thumbs/${g.id}-light.webp`} alt="" loading="lazy" />
+                        <img class="thumb-dark" src={`/thumbs/${g.id}-dark.webp`} alt="" loading="lazy" />
+                      </div>
                       <div class="card-text">
                         <h3>{g.name}</h3>
                         <p>{g.objective}</p>

@@ -105,10 +105,11 @@ export default function NetBoard(p: BoardProps<NetState>) {
         </g>,
       );
       const b = p.state.barriers[i];
-      if (b & R) barriers.push(<line key={`r${i}`} class="barrier" x1={ox + C} y1={oy + 2} x2={ox + C} y2={oy + C - 2} />);
-      if (b & D) barriers.push(<line key={`d${i}`} class="barrier" x1={ox + 2} y1={oy + C} x2={ox + C - 2} y2={oy + C} />);
-      if (x === 0 && b & L) barriers.push(<line key={`l${i}`} class="barrier" x1={ox} y1={oy + 2} x2={ox} y2={oy + C - 2} />);
-      if (y === 0 && b & U) barriers.push(<line key={`u${i}`} class="barrier" x1={ox + 2} y1={oy} x2={ox + C - 2} y2={oy} />);
+      const edge = (on: boolean) => (on && !p.state.wrapping ? "barrier edge" : "barrier");
+      if (b & R) barriers.push(<line key={`r${i}`} class={edge(x === w - 1)} x1={ox + C} y1={oy + 2} x2={ox + C} y2={oy + C - 2} />);
+      if (b & D) barriers.push(<line key={`d${i}`} class={edge(y === h - 1)} x1={ox + 2} y1={oy + C} x2={ox + C - 2} y2={oy + C} />);
+      if (x === 0 && b & L) barriers.push(<line key={`l${i}`} class={edge(true)} x1={ox} y1={oy + 2} x2={ox} y2={oy + C - 2} />);
+      if (y === 0 && b & U) barriers.push(<line key={`u${i}`} class={edge(true)} x1={ox + 2} y1={oy} x2={ox + C - 2} y2={oy} />);
     }
   }
 

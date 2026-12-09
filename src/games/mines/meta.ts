@@ -15,4 +15,5 @@ export default {
     "Tap an uncovered number whose mines are all flagged to uncover the rest of its neighbours.",
     "Keyboard: arrows move, Enter or Space uncovers, F flags.",
   ],
+  thumb: { preset: 0, seed: "thumb", moves: ["O4,4"], solve: false },
 } satisfies GameMeta;

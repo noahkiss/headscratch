@@ -125,14 +125,27 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
   padding: max(env(safe-area-inset-top), 12px) max(env(safe-area-inset-right), 16px)
     max(env(safe-area-inset-bottom), 24px) max(env(safe-area-inset-left), 16px);
 }
-.hero { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 20px 4px 8px; }
+.hero {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+  margin-top: 8px; padding: clamp(20px, 4vw, 40px) clamp(20px, 4vw, 40px) clamp(56px, 9vw, 96px);
+  border-radius: 28px; background: #f3ede2; color: #2b2520;
+  box-shadow: 0 1px 0 rgb(var(--shadow) / 0.06), 0 24px 50px -30px rgb(var(--shadow) / 0.6);
+}
+:root[data-theme="dark"] .hero { box-shadow: 0 24px 60px -24px rgb(0 0 0 / 0.8); }
+.hero-art {
+  position: absolute; inset: 0; z-index: -1;
+  width: 100%; height: 100%; object-fit: cover; object-position: right center;
+}
+@media (max-width: 700px) { .hero-art { opacity: 0.55; object-position: 80% center; } }
+.hero .icon-btn { color: #2b2520; background: rgb(255 255 255 / 0.6); }
 .wordmark {
   margin: 0; font-size: clamp(2.4rem, 8vw, 3.6rem); font-weight: 700;
   font-variation-settings: "SOFT" 100, "WONK" 1;
   letter-spacing: -0.03em;
 }
 .wordmark::after { content: "?"; color: var(--coral); margin-left: 2px; font-style: italic; }
-.lede { margin: 6px 0 0; color: var(--ink-2); max-width: 36ch; }
+.lede { margin: 6px 0 0; color: #5f564d; max-width: 30ch; font-weight: 500; }
 
 .search {
   display: flex; align-items: center; gap: 10px;
@@ -161,8 +174,8 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
   background: var(--paper-2);
   box-shadow: inset 0 0 0 1px rgb(var(--shadow) / 0.06);
 }
-.card-art img { width: 100%; height: 100%; object-fit: contain; padding: 6px; }
-.card-initial { font: 700 2.4rem var(--font-display); color: var(--accent); }
+.card-art img { width: 100%; height: 100%; object-fit: contain; padding: 8px; }
+:root[data-theme="light"] .thumb-dark, :root[data-theme="dark"] .thumb-light { display: none; }
 .card-text { min-width: 0; }
 .card-text h3 { margin: 0 0 4px; font-size: 1.15rem; }
 .card-text p { margin: 0; color: var(--ink-2); font-size: 0.9rem; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }

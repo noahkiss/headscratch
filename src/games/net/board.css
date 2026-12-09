@@ -11,3 +11,4 @@
 .net .source { fill: var(--gold); stroke: color-mix(in srgb, var(--ink) 60%, var(--gold)); stroke-width: 4; filter: drop-shadow(0 0 8px color-mix(in srgb, var(--gold) 70%, transparent)); }
 .net .barrier { stroke: var(--coral); stroke-width: 9; stroke-linecap: round; }
 .net.solved .pipe, .net.solved .terminal { animation: win-pulse 0.9s ease-in-out 2; }
+.net .barrier.edge { stroke: color-mix(in srgb, var(--ink) 30%, transparent); stroke-width: 5; }

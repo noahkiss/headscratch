@@ -18,6 +18,11 @@ export interface GameMeta {
   defaultPreset?: number;
   /** Options passed to the state exporter (wasm/games/<id>-state.c). */
   stateOpts?: string;
+  /**
+   * How scripts/thumbs.sh draws the library thumbnail. Default: preset 0,
+   * solved by upstream.
+   */
+  thumb?: { preset?: number; params?: string; seed?: string; moves?: string[]; solve?: boolean };
 }
 
 export interface BoardProps<S> {

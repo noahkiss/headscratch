@@ -11,6 +11,7 @@
 //     --size <px>         square viewport (default 640)
 //     --out <path>        output path without extension (default build/snapshots/<game>)
 //     --transparent       transparent page background
+//     --thumb             take preset, params, seed, moves and solve from meta.thumb
 //
 // Writes <out>.html, and <out>.png when Chrome is found ($CHROME, or the
 // usual install paths).
@@ -27,6 +28,7 @@ const { values: o, positionals } = parseArgs({
     preset: { type: "string" }, params: { type: "string" }, seed: { type: "string", default: "snapshot" },
     moves: { type: "string" }, solve: { type: "boolean" }, theme: { type: "string", default: "light" },
     size: { type: "string", default: "640" }, out: { type: "string" }, transparent: { type: "boolean" },
+    thumb: { type: "boolean" },
   },
 });
 const id = positionals[0];
@@ -42,6 +44,14 @@ try {
   const Board = (await vite.ssrLoadModule(`/src/games/${id}/Board.tsx`)).default;
   const core = await PuzzleCore.load((await import(`${root}/build/wasm/${id}.mjs`)).default);
 
+  if (o.thumb) {
+    const t = meta.thumb ?? {};
+    o.preset ??= t.preset != null ? String(t.preset) : "0";
+    o.params ??= t.params;
+    if (t.seed) o.seed = t.seed;
+    o.moves ??= t.moves ? JSON.stringify(t.moves) : undefined;
+    o.solve ??= t.solve ?? true;
+  }
   const presets = core.presets();
   const params = o.params ?? presets[Number(o.preset ?? meta.defaultPreset ?? 0)].params;
   const { desc, aux } = core.newDesc(params, o.seed);
