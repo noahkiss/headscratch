@@ -12,7 +12,7 @@ export default {
   ],
   tips: [
     "Look for a number between two copies of another, like 2 5 2. The middle square stays white: one of the 2s must turn black, and a black square may not touch it.",
-    "Look for two equal numbers side by side. Only one of them can turn black, so every other copy of that number in the same row or column must turn black.",
+    "Look for two equal numbers side by side. Only one of them can turn black, so every other copy of that number in the line the pair lies along must turn black.",
     "Each time you shade a square, circle the squares above, below and beside it. They must stay white.",
     "A number with no copy in its row or column never needs to turn black. Circle it.",
     "Never shade a square that would cut some white squares off from the rest.",
