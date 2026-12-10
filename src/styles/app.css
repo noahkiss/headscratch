@@ -305,3 +305,11 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* Worked example in "How to play" */
+.example-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 4px 0 8px; }
+.example-panel { margin: 0; padding: 10px; border-radius: 14px; background: var(--paper); border: 1px solid var(--rule); }
+.example-board { aspect-ratio: 1; height: auto; pointer-events: none; }
+.example-panel figcaption { text-align: center; font-size: 0.85rem; color: var(--ink-2); margin-top: 6px; }
+/* Show only the board: no pads, toggles or captions a board draws beside it. */
+.example-board :not(svg, svg *, :has(svg.board)) { display: none; }

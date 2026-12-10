@@ -12,6 +12,11 @@ export interface GameMeta {
   category: Category;
   /** How to play, in short plain sentences, for someone new to the game. */
   rules: string[];
+  /**
+   * Getting started: the first deductions a newcomer can make, in plain
+   * steps ("A 0 clue means none of its neighbours is shaded, so dot them all").
+   */
+  tips?: string[];
   /** Controls, one line each ("Tap a tile to rotate it clockwise"). */
   controls: string[];
   /** Upstream preset index to start a new player on. Default 0. */
@@ -23,6 +28,12 @@ export interface GameMeta {
    * solved by upstream.
    */
   thumb?: { preset?: number; params?: string; seed?: string; moves?: string[]; solve?: boolean };
+  /**
+   * The worked example in "How to play": a small puzzle beside its
+   * solution, generated from a fixed seed so the caption can point at
+   * what it shows. Default: preset 0, seed "example", no caption.
+   */
+  example?: { preset?: number; params?: string; seed?: string; caption?: string[] };
 }
 
 export interface BoardProps<S> {

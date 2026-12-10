@@ -9,6 +9,7 @@ import type { Board } from "../games/types";
 import { Session } from "../play/session";
 import { deleteSave, getRecord, loadSave, updateRecord, writeSave } from "../store/progress";
 import { reduceMotion, useSettings } from "./settings";
+import { Example } from "./Example";
 import { Icon, Sheet } from "./Sheet";
 
 function seed() {
@@ -290,6 +291,13 @@ export function GamePage({ id }: { id: string }) {
         <p class="objective">{info.objective}</p>
         <h3>Rules</h3>
         <ul class="rules">{info.rules.map((r) => <li key={r}>{r}</li>)}</ul>
+        {sheet === "rules" && core && BoardC && <Example core={core} info={info} Board={BoardC} />}
+        {info.tips && info.tips.length > 0 && (
+          <>
+            <h3>Getting started</h3>
+            <ul class="rules">{info.tips.map((t) => <li key={t}>{t}</li>)}</ul>
+          </>
+        )}
         <h3>Controls</h3>
         <ul class="rules">{info.controls.map((r) => <li key={r}>{r}</li>)}</ul>
         <p class="muted small">U undoes, R redoes and N starts a new puzzle.</p>
