@@ -27,7 +27,7 @@ export default {
     params: "5x5de",
     seed: "a",
     caption: [
-      "The 0s clear whole lines: the second and fourth rows, and the second, third and fifth columns, hold only grass.",
+      "The 0s rule out whole lines: no tent goes in the second or fourth row, or in the second, third or fifth column.",
       "The tree in the top-right corner then has one free square beside it, to its left. Its tent goes there.",
       "The fourth column needs 3 tents. Its only free squares are in the first, third and fifth rows, so each gets a tent.",
       "In the solution, every tree has its own tent beside it, and no two tents touch, even at a corner.",
