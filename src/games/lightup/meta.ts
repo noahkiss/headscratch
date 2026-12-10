@@ -14,7 +14,7 @@ export default {
     "Start with the numbers that leave no choice. A 4 takes a bulb on every side. A 0 takes none, so mark all four sides.",
     "A lit square can never take a bulb, because the bulb would shine on the one that lights it.",
     "When a number has exactly as many open sides as it needs bulbs, fill them all. When it has all its bulbs, mark its other sides.",
-    "If a dark square can only be lit from one place, even itself, put a bulb there.",
+    "If an unlit white square can only be lit from one place, even itself, put a bulb there.",
   ],
   controls: [
     "Tap a square to place or remove a bulb.",
