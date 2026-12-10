@@ -26,7 +26,7 @@ export default {
     seed: "a",
     caption: [
       "The bottom row has two given black squares side by side. In the solution, the squares at both ends of the pair are white: a third black there would make three in a row.",
-      "The fifth column starts with three white squares. A column of six holds three of each colour, so its other three squares are black.",
+      "The fifth column has three given white squares. A column of six holds three of each colour, so its other three squares are black.",
       "In the solution, every row and column has three black and three white squares, and no three of one colour sit side by side.",
     ],
   },
