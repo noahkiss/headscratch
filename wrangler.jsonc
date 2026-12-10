@@ -1,0 +1,10 @@
+// Cloudflare Workers static assets: the built site in dist/, no Worker code.
+// Deploy with `pnpm run deploy` (needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID).
+{
+  "name": "headscratch",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}

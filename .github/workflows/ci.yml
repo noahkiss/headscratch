@@ -24,20 +24,3 @@ jobs:
         test
       timeout-minutes: 25
 
-  # Publishes main to Cloudflare Pages once the repo variable PAGES_PROJECT
-  # names the project and the two Cloudflare secrets are set.
-  deploy:
-    needs: ci
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PAGES_PROJECT != ''
-    permissions:
-      contents: read
-    uses: noahkiss/workflows/.github/workflows/cf-pages-deploy.yml@main
-    with:
-      project: ${{ vars.PAGES_PROJECT }}
-      directory: dist
-      build-command: pnpm run build:ci
-      wrangler-version: '4'
-      timeout-minutes: 25
-    secrets:
-      cloudflare_api_token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      cloudflare_account_id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
